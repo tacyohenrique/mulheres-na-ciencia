@@ -1,0 +1,98 @@
+[
+  {
+    "slug": "marie-curie",
+    "name": "Marie Curie",
+    "description": "Radioatividade, polônio e rádio: dois Nobels em áreas diferentes.",
+    "field": "Física"
+  },
+  {
+    "slug": "rosalind-franklin",
+    "name": "Rosalind Franklin",
+    "description": "Uma imagem de difração ajudou a revelar a estrutura do DNA.",
+    "field": "Biologia"
+  },
+  {
+    "slug": "ada-lovelace",
+    "name": "Ada Lovelace",
+    "description": "Ela imaginou máquinas trabalhando com símbolos, além de números.",
+    "field": "Computação"
+  },
+  {
+    "slug": "katherine-johnson",
+    "name": "Katherine Johnson",
+    "description": "Matemática que ajudou a calcular e verificar trajetórias espaciais.",
+    "field": "Física"
+  },
+  {
+    "slug": "emmy-noether",
+    "name": "Emmy Noether",
+    "description": "Simetrias ajudam a explicar o que se conserva na física.",
+    "field": "Física"
+  },
+  {
+    "slug": "lise-meitner",
+    "name": "Lise Meitner",
+    "description": "Com Otto Frisch, explicou a divisão do núcleo atômico.",
+    "field": "Física"
+  },
+  {
+    "slug": "grace-hopper",
+    "name": "Grace Hopper",
+    "description": "Programar com linguagens mais próximas da escrita humana.",
+    "field": "Computação"
+  },
+  {
+    "slug": "hedy-lamarr",
+    "name": "Hedy Lamarr",
+    "description": "Uma atriz e um compositor criaram uma proposta de salto de frequência.",
+    "field": "Computação"
+  },
+  {
+    "slug": "chien-shiung-wu",
+    "name": "Chien-Shiung Wu",
+    "description": "Um experimento mostrou que nem todo processo respeita a simetria de espelho.",
+    "field": "Física"
+  },
+  {
+    "slug": "dorothy-hodgkin",
+    "name": "Dorothy Hodgkin",
+    "description": "Raios-X ajudaram a revelar estruturas de moléculas importantes.",
+    "field": "Química"
+  },
+  {
+    "slug": "barbara-mcclintock",
+    "name": "Barbara McClintock",
+    "description": "O genoma tem elementos que podem mudar de posição.",
+    "field": "Biologia"
+  },
+  {
+    "slug": "vera-rubin",
+    "name": "Vera Rubin",
+    "description": "O movimento das galáxias revelou um problema para a matéria visível.",
+    "field": "Astronomia"
+  },
+  {
+    "slug": "tu-youyou",
+    "name": "Tu Youyou",
+    "description": "Pesquisa de plantas e testes levaram à artemisinina.",
+    "field": "Medicina"
+  },
+  {
+    "slug": "mae-jemison",
+    "name": "Mae Jemison",
+    "description": "Medicina e engenharia em uma missão espacial.",
+    "field": "Astronomia"
+  },
+  {
+    "slug": "cecilia-payne",
+    "name": "Cecilia Payne",
+    "description": "A luz das estrelas revela sua composição.",
+    "field": "Astronomia"
+  },
+  {
+    "slug": "helcy-galindo",
+    "name": "Helcy Galindo",
+    "field": "Biologia",
+    "description": "Professora e bióloga, mestre pela UFPE; pesquisou esponjas marinhas do litoral norte de Pernambuco e é primeira autora da descrição de Clathria repens em 2014."
+  }
+]

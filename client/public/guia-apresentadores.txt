@@ -1,0 +1,515 @@
+# Ciência Delas — guia para quem vai apresentar
+
+Site: https://mulheres-na-ciencia-rho.vercel.app
+Painel: https://mulheres-na-ciencia-rho.vercel.app/apresentacao
+
+## Antes de receber o grupo
+
+1. Abra o painel no navegador do notebook que mostrará a apresentação. A TV pode espelhar esse notebook.
+2. Diga “Alexa, abrir projeto ciência delas”. Depois: “conectar notebook”.
+3. Digite os oito números informados e clique Conectar. O código vale dez minutos; a conexão dura oito horas. Não há login de aluno.
+4. Diga “monta um percurso de oito minutos”. Confira a prévia na tela. Depois diga “confirmar percurso”. Também é possível escolher, editar, salvar e confirmar pelos botões.
+5. Ative Modo exposição e Tela cheia no painel. Se o navegador não permitir tela cheia, use F11.
+
+A equipe faz a explicação. O site acompanha as imagens e páginas; a Alexa envia comandos. A IA interpreta ou estrutura pedidos capturados, sem ensinar conteúdo científico nem responder o jogo pelo grupo.
+
+## Cola rápida
+
+| Diga | O que acontece |
+|---|---|
+| monta um percurso de cinco / oito / dez minutos | Mostra a prévia do roteiro padrão; não inicia sozinho. |
+| confirmar percurso | Inicia a proposta correspondente à prévia atual. |
+| pausa o percurso | Para as mudanças automáticas. |
+| continua o percurso | Retoma; na participação, segue para a etapa seguinte. |
+| próxima etapa do percurso / pula o percurso | Vai para a etapa seguinte do roteiro. |
+| etapa anterior do percurso | Volta uma etapa. |
+| repete o percurso | Recomeça a etapa atual, sem responder o jogo. |
+| resuma o percurso | Encurta exposição restante; preserva Helcy, participação e fechamento. |
+| encerra o percurso | Encerra o roteiro mantendo Alexa conectada. |
+| começar outra apresentação | Limpa o roteiro e jogos temporários; mantém conquistas e conexão. Use “interpreta começar outra apresentação” se a Alexa não capturar. |
+| o que posso fazer aqui | Fala dois ou três exemplos de ações possíveis na tela atual. |
+| mostra Helcy | Seleciona sua esfera no universo. |
+| abre Helcy / abre a pesquisa dela | Abre a página da cientista. “Dela” usa a seleção atual. |
+| mostra o segredo de Rosalind | Abre Rosalind e revela a seção de curiosidade. |
+| abre a descoberta dela / mostra as fontes | Abre a seção, se ela existir na página da cientista. |
+| volta para a cientista anterior | Usa o histórico das seleções feitas neste navegador. |
+| mostra outra bióloga | Vai à próxima cientista da área no acervo, reiniciando a lista ao chegar ao fim. |
+| abre o jogo dela | Abre o desafio individual da cientista selecionada. |
+| abre outro tipo de jogo | Alterna memória, identidade, cronologia e taxonomia. |
+| desce / sobe / volta | Rola a página ou volta no histórico do navegador. |
+| passa os anos / mostra o ano 2014 | Move a linha do tempo. |
+| deu certo / qual o resultado do comando | Consulta a confirmação enviada pelo navegador. Pedido enviado ainda não significa executado. |
+
+## Roteiros e fala da equipe
+
+Os tempos são previsões. O grupo pode levar mais tempo para responder. Ao ultrapassar o previsto, use Resumir restante ou pule etapas pelo painel; o site não interrompe o grupo sozinho.
+
+| Etapa | 5 min | 8 min | 10 min | Apoio para explicar |
+|---|---:|---:|---:|---|
+| Universo | 40s | 60s | 70s | Cada estrela é uma cientista; cores representam áreas. Nos maiores, breve panorama das 16. |
+| Acervo | 25s | 45s | 50s | Mostre a diversidade sem abrir todas as biografias. |
+| Histórias | 50s | 90s | 120s | Rosalind: evidências do DNA e curiosidade. Nos maiores, Ada e computação. |
+| Linha do tempo | 35s | 60s | 75s | Relacione gerações: 1843, 1952, 2014; no maior, também 1898 e 2026. |
+| Helcy | 65s | 100s | 125s | Professora, bióloga, pesquisa de esponjas; Clathria repens descrita em equipe em 2014. Coleta, comparação e microscopia. |
+| Participação | 65s | 100s | 130s | Apresente os jogos e deixe o grupo tentar uma rodada de Quem é a cientista. |
+| Encerramento | 20s | 25s | 30s | Mostre conquistas e convide a continuar explorando. |
+
+O jogo pausa o avanço. Mesmo após terminar a rodada, diga “continua o percurso” para ir ao encerramento. Não use “próxima etapa” sozinha para controlar o roteiro: dentro do jogo, essa fala controla o próprio jogo. Acrescente “o percurso” ou use o botão Próxima.
+
+## Navegação e consultas detalhadas
+
+| Comando / exemplo | Função |
+|---|---|
+| abre início / universo / cientistas / desafios / conquistas / comunidade / conteúdos / gênero e ciência | Abre a página correspondente. Comunidade valoriza Helcy; conteúdos reúne fontes e recursos. |
+| busca Marie / procura Ada | Filtra nomes e textos do acervo; o texto da busca aparece na tela. |
+| filtra biologia / física / química / matemática / computação / astronomia / medicina | Filtra a área no catálogo. “Limpa filtros” devolve todas as áreas. |
+| aproxima o universo / afasta o universo | Controla o zoom da cena. |
+| gira para esquerda / direita / cima / baixo | Muda o ângulo do universo. |
+| centraliza o universo / mostrar legenda / fechar estrela | Restaura a posição, mostra cores e áreas, ou fecha o cartão selecionado. |
+| abre biografia / descoberta / barreiras / legado / segredo / fontes / método / formação | Abre a seção da cientista atual. Método e formação são específicos de Helcy; onde a seção não existir, o site explica a indisponibilidade. |
+| desce / sobe / vai ao topo / vai ao fim da página | Move a página verticalmente. |
+| próximo acontecimento / acontecimento anterior / mostra o ano 1952 | Percorre a linha do tempo; um ano pedido seleciona o marco mais próximo disponível. |
+| ler pergunta / ler alternativas / ler resultado | A Alexa lê somente o conteúdo visível da atividade, sem revelar cartas fechadas nem a resposta correta. |
+| repete o código | Repete os oito números do pareamento ainda válido. Não gera outro canal. |
+| qual o resultado do comando / deu certo | Confirma o pedido mais recente com o estado reportado pelo navegador; avisa se ainda estiver pendente ou bloqueado. |
+| parar / cancelar | Encerra a conversa da Alexa. Para encerrar o percurso visual mantendo o canal, use “encerra o percurso”; para cancelar também a conexão e a fila, use Desconectar Alexa no painel. |
+
+## Montar outro percurso
+
+Diga: “monta um percurso de oito minutos começando pelo universo, depois Rosalind, linha do tempo, Helcy e memória”. Confira ordem, duração e jogo na prévia antes de confirmar.
+
+O editor aceita 5 a 30 minutos, até 24 etapas. É possível escolher a cientista, seção, atividade, ordem e tempo de cada etapa. A soma dos segundos precisa corresponder à duração escolhida. Ao alterar a prévia, salve de novo. Se o pedido não couber, refaça escolhendo mais tempo, um panorama ou menos etapas; nenhuma etapa deve ser removida silenciosamente.
+
+## Jogos: o público decide
+
+| Jogo | Abrir | Jogar |
+|---|---|---|
+| Quem é a cientista | joga quem é a cientista | outra pista; ler pergunta; responder dois ou responder Ada; próxima cientista. A cientista é sorteada. |
+| Memória | joga memória / bota o jogo das cartas | vira carta um; vira cartas dois e cinco; registrar par ou tentar outro par. Use duas cartas fechadas quando pedir duas juntas. |
+| Antes ou depois | joga antes ou depois | move item três para cima / para baixo; conferir sequência. |
+| Taxonomia | joga missão taxonomista | seleciona evidência um; conferir; seleciona opção quatro; concluir dossiê. Leia a etapa e use os números visíveis. |
+| Desafio individual | joga desafio de Helcy (ou outra cientista) | outra pista; responder dois; próxima etapa. Inclui identidade e aplicação da contribuição. |
+
+Em todos: ler pergunta, ler alternativas, ler resultado, reiniciar jogo, ajuda. Controles bloqueados continuam bloqueados por voz; a Alexa não contorna as regras. Números referem-se ao que aparece na tela.
+
+## Combinações e linguagem
+
+- “Mostra Helcy aí bixo e abre pesquisa e abre descoberta.”
+- “Faz mostra Rosalind e abre pesquisa e mostra segredo e desce.”
+- “Abre conquistas aí mano.”
+- “Interpreta bota o jogo das cartas.”
+
+“Mostra” seleciona a estrela; “abre” abre a página. Até oito partes ou dezesseis ações por sequência. Uma parte não compreendida pode bloquear a sequência inteira; confira a tela. “Aí”, “bixo”, “mano”, “macho”, “oxe” e “por favor” são tolerados pelo código, mas o reconhecimento de voz depende da Alexa.
+
+A IA só recebe texto capturado pela skill. Se a Alexa não capturar a frase, diga “interpreta” seguido do pedido. Não é necessário usar essa palavra nos comandos já reconhecidos. Perguntas científicas livres e pedidos para resolver automaticamente os jogos não fazem parte desta integração.
+
+## Se algo não funcionar
+
+- Peça “qual o resultado do comando” e veja a tela. Em falha, os demais comandos da mesma sequência são cancelados.
+- Use os botões e o mouse para continuar. Interação manual pausa o percurso; depois diga “continua o percurso”.
+- F5 recupera o percurso pausado, sem repetir ações já concluídas. Trocar de aba também pausa.
+- Se a conexão expirar, diga “conectar notebook” e digite o novo código.
+- A IA tem limite de uso e pode demorar ou falhar. Comandos conhecidos e o editor continuam disponíveis.
+- Desconectar Alexa cancela o percurso e a fila pendente. Encerrar o percurso mantém a conexão.
+- Outra apresentação preserva conquistas, armazenadas apenas neste navegador e origem. Limpar os dados do navegador pode apagá-las.
+
+## Ensaio na escola
+
+Antes do primeiro grupo: confira a conta com acesso à skill, faça o pareamento, teste mostrar Helcy e abrir pesquisa, uma resposta e duas cartas, pause/continue e ajuste volume, ruído, distância e TV. Os testes do simulador não comprovam reconhecimento de sotaque, fala real ou funcionamento do equipamento da escola.
+
+## Referência completa das falas configuradas
+
+Chaves entre {} representam o nome ou número falado. A lista documenta as frases configuradas; cada família está explicada acima. Variações livres podem precisar do início “interpreta”.
+
+### ConnectIntent
+
+- conectar notebook
+- conectar computador
+- conectar apresentação
+- gerar link
+- parear notebook
+- conecta notebook
+
+### PageIntent
+
+- mostrar {pagina}
+- abrir {pagina}
+- ir para {pagina}
+- mostrar a {pagina}
+- abrir o {pagina}
+- mostrar {pagina} aí
+- mostrar {pagina} aí bixo
+- mostrar {pagina} aí mano
+- me mostra {pagina} aí
+- vai pra {pagina}
+
+### ScientistIntent
+
+- mostrar {cientista}
+- mostrar a estrela de {cientista}
+- selecionar {cientista}
+- ir para a estrela de {cientista}
+- mostrar {cientista} aí
+- mostrar {cientista} aí bixo
+- mostrar {cientista} aí mano
+- me mostra {cientista} aí
+- vai pra {cientista}
+
+### ResearchIntent
+
+- abrir pesquisa
+- abrir a pesquisa
+- explorar pesquisa
+- abrir cientista
+
+### DownIntent
+
+- descer
+- desça um pouco
+- descer a página
+
+### UpIntent
+
+- subir
+- suba um pouco
+- subir a página
+
+### BackIntent
+
+- voltar
+- voltar página
+
+### NextTimelineIntent
+
+- próximo acontecimento
+- avançar linha do tempo
+- passar linha do tempo
+- passa os anos
+- passa os anos aí
+- arrasta pro lado
+- passa a linha do tempo
+- avança os anos
+
+### PreviousTimelineIntent
+
+- acontecimento anterior
+- voltar na linha do tempo
+
+### RepeatCodeIntent
+
+- repete o código
+- qual é o código
+- me diz o código de novo
+- repetir código
+
+### SequenceIntent
+
+- faz {pedido}
+- faça {pedido}
+- executa {pedido}
+- comando {pedido}
+- faz aí {pedido}
+- faz pra mim {pedido}
+- manda {pedido}
+- executa aí {pedido}
+
+### ShowFreeIntent
+
+- mostra {pedido}
+- me mostra {pedido}
+- mostra aí {pedido}
+- me mostra aí {pedido}
+- mostre {pedido}
+
+### OpenFreeIntent
+
+- abre {pedido}
+- abre aí {pedido}
+- abre pra mim {pedido}
+- abre pra gente {pedido}
+- abra {pedido}
+
+### GameFreeIntent
+
+- joga {pedido}
+- vamos jogar {pedido}
+- joga aí {pedido}
+- abre o jogo {pedido}
+- começa o jogo {pedido}
+
+### AnswerIntent
+
+- responder {numero}
+- responde {numero}
+- alternativa {numero}
+- opção {numero}
+- seleciona evidência {numero}
+- seleciona opção {numero}
+- escolho {numero}
+- escolhe a opção {numero}
+- marca a opção {numero}
+
+### FlipIntent
+
+- virar carta {numero}
+- vira carta {numero}
+- vira a carta {numero}
+- abrir carta {numero}
+- revela carta {numero}
+- destampa carta {numero}
+- abre a carta {numero}
+
+### FlipTwoIntent
+
+- vira cartas {primeira} e {segunda}
+- virar cartas {primeira} e {segunda}
+- vira as cartas {primeira} e {segunda}
+- revela cartas {primeira} e {segunda}
+- destampa cartas {primeira} e {segunda}
+
+### MoveItemIntent
+
+- move item {numero} para {direcao}
+- mover item {numero} para {direcao}
+- mova o item {numero} para {direcao}
+- coloca item {numero} para {direcao}
+- bota item {numero} para {direcao}
+
+### HintIntent
+
+- outra pista
+- me dá uma dica
+- revela outra pista
+- revelar pista
+- mais uma pista
+
+### NextGameIntent
+
+- próxima etapa
+- próxima rodada
+- próxima cientista
+- registrar par
+- tentar outro par
+- concluir investigação
+- concluir atividade
+- registra par
+- confirma par
+- passa a etapa
+- avança a etapa
+
+### CheckGameIntent
+
+- conferir
+- confere
+- conferir sequência
+- conferir evidências
+- concluir dossiê
+
+### ReplayGameIntent
+
+- reiniciar jogo
+- recomeçar jogo
+- nova partida
+- jogar novamente
+- montar outro dossiê
+- joga de novo
+- começa de novo
+- recomeça a partida
+
+### ResearchScientistIntent
+
+- abrir {cientista}
+- abrir pesquisa de {cientista}
+- mostrar {cientista} e abrir pesquisa
+- mostrar {cientista} e abrir a pesquisa
+
+### SecretScientistIntent
+
+- mostrar segredo de {cientista}
+- mostrar o segredo de {cientista}
+- abrir curiosidade de {cientista}
+
+### SecretIntent
+
+- mostrar segredo dela
+- mostrar o segredo dela
+- me mostra o segredo dessa cientista
+- me mostra o segredo dessa bixa aí
+- mostra o segredo aí
+
+### ScientistGameIntent
+
+- jogar desafio de {cientista}
+- jogar o desafio de {cientista}
+- abrir jogo de {cientista}
+
+### SearchFreeIntent
+
+- busca {pedido}
+
+### RotateFreeIntent
+
+- gira {pedido}
+
+### FilterFreeIntent
+
+- filtra {pedido}
+
+### ReadGameIntent
+
+- ler pergunta
+- lê a pergunta
+- qual é a pergunta
+- ler pistas
+- lê as pistas
+- lê pra mim a pergunta
+- repete a pergunta
+
+### ReadOptionsIntent
+
+- ler alternativas
+- lê as opções
+- quais são as alternativas
+- ler cartas
+- me diz as alternativas
+- me mostra os números das cartas
+
+### ReadResultIntent
+
+- ler resultado
+- qual foi o resultado
+- lê o resultado
+- ler resposta
+
+### GoFreeIntent
+
+- vai pra {pedido}
+- vai para {pedido}
+- quero ver {pedido}
+- me leva pra {pedido}
+- me leva para {pedido}
+- bota {pedido}
+- coloca {pedido}
+- quero conhecer {pedido}
+
+### AnswerNameIntent
+
+- a resposta é {cientista}
+- acho que é {cientista}
+- responder {cientista}
+- é {cientista}
+
+### UniverseIntent
+
+- gira o universo para {movimento}
+- universo {movimento}
+
+### TopIntent
+
+- vai pro topo
+- volta pro começo da página
+- vai para o topo
+- sobe tudo
+- vai lá pro começo da página
+
+### BottomIntent
+
+- vai pro fim da página
+- vai para o rodapé
+- desce tudo
+- vai lá pro final da página
+
+### ClearFilterIntent
+
+- limpa os filtros
+- limpar filtros
+- mostra todas as cientistas
+
+### YearIntent
+
+- vai para o ano {ano}
+- ir para o ano {ano}
+- mostra o ano {ano}
+
+### InterpretIntent
+
+- interpreta {pedido}
+- entenda {pedido}
+- interpreta aí {pedido}
+- entende {pedido}
+- entenda aí {pedido}
+
+### ExecutionStatusIntent
+
+- deu certo
+- deu certo aí
+- confere a apresentação
+- conferir apresentação
+- o pedido foi executado
+- terminou o pedido
+- qual foi o último comando
+- qual o status da apresentação
+- já abriu
+
+### TourIntent
+
+- monta {pedido}
+- monte {pedido}
+- prepara {pedido}
+- planeja {pedido}
+- cria {pedido}
+
+### ConfirmTourIntent
+
+- confirmar percurso
+- confirma o percurso
+- começar o roteiro
+- inicia o roteiro da prévia
+- confirma essa apresentação
+
+### ContextHelpIntent
+
+- o que posso fazer aqui
+- o que eu posso fazer nessa tela
+- ajuda aqui
+- quais comandos posso usar agora
+
+### TourControlIntent
+
+- {controle} o percurso
+- {controle} a apresentação
+- {controle} o roteiro
+- {controle} do percurso
+- {controle} da apresentação
+
+### NewPresentationIntent
+
+- começar outra apresentação
+- começa outra apresentação
+- novo grupo
+- iniciar outra apresentação
+
+### PreviousScientistIntent
+
+- volta para a cientista anterior
+- volta pra cientista anterior
+- mostra a cientista anterior
+- abre a cientista anterior
+
+### OtherBiologistIntent
+
+- mostra outra bióloga
+- abre outra bióloga
+- me mostra outra bióloga
+
+### OtherGameIntent
+
+- abre outro tipo de jogo
+- joga outro tipo de jogo
+- mostra outro jogo
+
+### SelectedGameIntent
+
+- abre o jogo dela
+- joga o jogo dela
+- abre o desafio dessa cientista

@@ -3,15 +3,18 @@
 // Usado no botão "Embarcar" da homepage
 // ============================================================
 
-import { useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useRef } from "react";
+import { motion } from "framer-motion";
 
 interface WarpTransitionProps {
   active: boolean;
   onComplete?: () => void;
 }
 
-export default function WarpTransition({ active, onComplete }: WarpTransitionProps) {
+export default function WarpTransition({
+  active,
+  onComplete,
+}: WarpTransitionProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animFrameRef = useRef<number>(0);
   const startTimeRef = useRef<number>(0);
@@ -21,7 +24,7 @@ export default function WarpTransition({ active, onComplete }: WarpTransitionPro
 
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     canvas.width = window.innerWidth;
@@ -111,7 +114,7 @@ export default function WarpTransition({ active, onComplete }: WarpTransitionPro
       <canvas
         ref={canvasRef}
         className="w-full h-full"
-        style={{ background: 'black' }}
+        style={{ background: "black" }}
       />
     </motion.div>
   );

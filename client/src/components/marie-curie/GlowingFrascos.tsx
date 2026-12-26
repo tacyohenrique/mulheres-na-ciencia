@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion } from "framer-motion";
 
 interface FrascoPosition {
   id: number;
@@ -9,10 +9,10 @@ interface FrascoPosition {
 }
 
 const frascoPositions: FrascoPosition[] = [
-  { id: 1, x: '10%', y: '20%', delay: 0, size: 40 },
-  { id: 2, x: '85%', y: '15%', delay: 0.2, size: 50 },
-  { id: 3, x: '15%', y: '70%', delay: 0.4, size: 45 },
-  { id: 4, x: '80%', y: '75%', delay: 0.6, size: 55 },
+  { id: 1, x: "10%", y: "20%", delay: 0, size: 40 },
+  { id: 2, x: "85%", y: "15%", delay: 0.2, size: 50 },
+  { id: 3, x: "15%", y: "70%", delay: 0.4, size: 45 },
+  { id: 4, x: "80%", y: "75%", delay: 0.6, size: 55 },
 ];
 
 export default function GlowingFrascos() {
@@ -43,8 +43,9 @@ export default function GlowingFrascos() {
             transition={{ duration: 2, repeat: Infinity }}
             className="w-8 h-12 rounded-lg relative"
             style={{
-              background: 'linear-gradient(135deg, rgba(0,191,255,0.3) 0%, rgba(0,100,200,0.5) 100%)',
-              border: '1.5px solid rgba(0,191,255,0.6)',
+              background:
+                "linear-gradient(135deg, rgba(0,191,255,0.3) 0%, rgba(0,100,200,0.5) 100%)",
+              border: "1.5px solid rgba(0,191,255,0.6)",
             }}
           >
             {/* Brilho interno */}
@@ -64,8 +65,9 @@ export default function GlowingFrascos() {
             transition={{ duration: 2, repeat: Infinity }}
             className="absolute -inset-2 rounded-lg"
             style={{
-              background: 'radial-gradient(circle, rgba(0,191,255,0.4) 0%, transparent 70%)',
-              filter: 'blur(6px)',
+              background:
+                "radial-gradient(circle, rgba(0,191,255,0.4) 0%, transparent 70%)",
+              filter: "blur(6px)",
             }}
           />
         </motion.div>
