@@ -1,33 +1,48 @@
-import NotFound from "./NotFound";
-import { useReducedMotion } from "@/useReducedMotion";
+import HelcyResearch from "./HelcyResearch";
 // ============================================================
 // CIENTISTA INDIVIDUAL: Página imersiva com 7 seções
 // Comportamento especial para Marie Curie (modo laboratório noturno)
 // ============================================================
 
-import { useState, useEffect, useRef } from 'react';
-import { useRoute, useLocation } from 'wouter';
-import { motion, useInView, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, Award, Lock, Unlock, ChevronRight, Atom, Dna, Calculator } from 'lucide-react';
-import { getScientistBySlug, scientists } from '@/data/scientists';
-import Navbar from '@/components/layout/Navbar';
-import Footer from '@/components/layout/Footer';
-import NightLaboratory from '@/components/marie-curie/NightLaboratory';
-import GlowingFrascos from '@/components/marie-curie/GlowingFrascos';
-import NobelBadge from '@/components/marie-curie/NobelBadge';
+import { useState, useEffect, useRef } from "react";
+import { useRoute, useLocation } from "wouter";
+import { motion, useInView, AnimatePresence } from "framer-motion";
+import {
+  ArrowLeft,
+  Award,
+  Lock,
+  Unlock,
+  ChevronRight,
+  Atom,
+  Dna,
+  Calculator,
+} from "lucide-react";
+import {
+  getScientistBySlug,
+  scientists,
+  getScientistImage,
+} from "@/data/scientists";
+import { scientistSources } from "@/data/scientistSources";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import NightLaboratory from "@/components/marie-curie/NightLaboratory";
+import GlowingFrascos from "@/components/marie-curie/GlowingFrascos";
 
 // ---- HERO SECTION ----
-function ScientistHero({ scientist }: { scientist: ReturnType<typeof getScientistBySlug> }) {
-  const reduced = useReducedMotion();
+function ScientistHero({
+  scientist,
+}: {
+  scientist: ReturnType<typeof getScientistBySlug>;
+}) {
   if (!scientist) return null;
-  const isMarie = scientist.slug === 'marie-curie';
+  const isMarie = scientist.slug === "marie-curie";
 
   return (
     <section className="relative h-screen flex items-end overflow-hidden">
       {/* Background */}
       <div
         className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${scientist.imageUrl})` }}
+        style={{ backgroundImage: `url(${getScientistImage(scientist)})` }}
       />
       <div
         className="absolute inset-0"
@@ -43,10 +58,10 @@ function ScientistHero({ scientist }: { scientist: ReturnType<typeof getScientis
             key={i}
             className="absolute rounded-full"
             style={{
-              width: Math.random() * 4 + 1 + 'px',
-              height: Math.random() * 4 + 1 + 'px',
-              left: Math.random() * 100 + '%',
-              top: Math.random() * 100 + '%',
+              width: Math.random() * 4 + 1 + "px",
+              height: Math.random() * 4 + 1 + "px",
+              left: Math.random() * 100 + "%",
+              top: Math.random() * 100 + "%",
               backgroundColor: scientist.glowColor,
             }}
             animate={{
@@ -55,7 +70,7 @@ function ScientistHero({ scientist }: { scientist: ReturnType<typeof getScientis
             }}
             transition={{
               duration: Math.random() * 8 + 4,
-              repeat: reduced ? 0 : Infinity,
+              repeat: Infinity,
               delay: Math.random() * 6,
             }}
           />
@@ -83,15 +98,17 @@ function ScientistHero({ scientist }: { scientist: ReturnType<typeof getScientis
               key={i}
               initial={{ opacity: 0, scale: 0.8, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ delay: i * 0.1 + 0.3, type: 'spring' }}
+              transition={{ delay: i * 0.1 + 0.3, type: "spring" }}
               className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 badge-shine"
               style={{
-                backgroundColor: `${scientist.glowColor}15`,
-                border: `1px solid ${scientist.glowColor}40`,
+                backgroundColor: "rgba(0,0,0,0.65)",
+                border: `1px solid ${scientist.glowColor}60`,
+                backdropFilter: "blur(8px)",
+                WebkitBackdropFilter: "blur(8px)",
               }}
             >
               <Award size={10} style={{ color: scientist.glowColor }} />
-              <span className="text-xs font-mono" style={{ color: scientist.glowColor }}>
+              <span className="text-xs font-mono text-white/90">
                 {award.name} {award.year}
               </span>
             </motion.div>
@@ -100,11 +117,18 @@ function ScientistHero({ scientist }: { scientist: ReturnType<typeof getScientis
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.5, type: 'spring' }}
+              transition={{ delay: 0.5, type: "spring" }}
               className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 badge-shine"
-              style={{ backgroundColor: '#F59E0B20', border: '1px solid #F59E0B60' }}
+              style={{
+                backgroundColor: "rgba(0,0,0,0.65)",
+                border: "1px solid #F59E0B60",
+                backdropFilter: "blur(8px)",
+                WebkitBackdropFilter: "blur(8px)",
+              }}
             >
-              <span className="text-xs font-mono text-[#F59E0B]">👑 2× Nobel — Única na História</span>
+              <span className="text-xs font-mono text-white/90">
+                👑 2× Nobel — Única na História
+              </span>
             </motion.div>
           )}
         </div>
@@ -115,7 +139,7 @@ function ScientistHero({ scientist }: { scientist: ReturnType<typeof getScientis
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="font-display font-bold text-white mb-3"
-          style={{ fontSize: 'clamp(3rem, 8vw, 6rem)' }}
+          style={{ fontSize: "clamp(3rem, 8vw, 6rem)" }}
         >
           {scientist.name}
         </motion.h1>
@@ -127,8 +151,11 @@ function ScientistHero({ scientist }: { scientist: ReturnType<typeof getScientis
           transition={{ delay: 0.3 }}
           className="flex flex-wrap items-center gap-4 mb-4"
         >
-          <span className="font-mono text-sm" style={{ color: scientist.glowColor }}>
-            {scientist.birthYear} — {scientist.deathYear || 'presente'}
+          <span
+            className="font-mono text-sm"
+            style={{ color: scientist.glowColor }}
+          >
+            {scientist.birthYear} — {scientist.deathYear || "presente"}
           </span>
           <span className="text-white/30">·</span>
           <span className="text-white/60 text-sm">{scientist.nationality}</span>
@@ -151,13 +178,21 @@ function ScientistHero({ scientist }: { scientist: ReturnType<typeof getScientis
 }
 
 // ---- BIO SECTION ----
-function BioSection({ scientist }: { scientist: ReturnType<typeof getScientistBySlug> }) {
+function BioSection({
+  scientist,
+}: {
+  scientist: ReturnType<typeof getScientistBySlug>;
+}) {
   if (!scientist) return null;
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-50px' });
+  const inView = useInView(ref, { once: true, margin: "-50px" });
 
   return (
-    <section ref={ref} className="py-24 bg-black">
+    <section
+      data-voice-section="biografia"
+      ref={ref}
+      className="py-24 bg-black"
+    >
       <div className="max-w-6xl mx-auto px-4">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
           <motion.div
@@ -165,7 +200,10 @@ function BioSection({ scientist }: { scientist: ReturnType<typeof getScientistBy
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8 }}
           >
-            <span className="font-mono text-xs tracking-widest uppercase mb-4 block" style={{ color: scientist.glowColor }}>
+            <span
+              className="font-mono text-xs tracking-widest uppercase mb-4 block"
+              style={{ color: scientist.glowColor }}
+            >
               Quem Foi Ela
             </span>
             <h2 className="font-display font-bold text-white text-3xl mb-8">
@@ -200,36 +238,51 @@ function BioSection({ scientist }: { scientist: ReturnType<typeof getScientistBy
               {/* Linha vertical */}
               <div
                 className="absolute left-4 top-0 bottom-0 w-px"
-                style={{ background: `linear-gradient(to bottom, ${scientist.glowColor}, transparent)` }}
+                style={{
+                  background: `linear-gradient(to bottom, ${scientist.glowColor}, transparent)`,
+                }}
               />
 
               <div className="flex flex-col gap-6 pl-12">
                 {[
-                  { year: scientist.birthYear, event: `Nascimento em ${scientist.nationality.split('-')[0]}` },
-                  ...scientist.awards.map((a) => ({ year: a.year, event: a.name })),
-                  ...(scientist.deathYear ? [{ year: scientist.deathYear, event: 'Legado eterno' }] : []),
-                ].sort((a, b) => a.year - b.year).slice(0, 6).map((item, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={inView ? { opacity: 1, x: 0 } : {}}
-                    transition={{ delay: i * 0.1 + 0.4 }}
-                    className="relative"
-                  >
-                    <div
-                      className="absolute -left-8 top-1 w-3 h-3 rounded-full border-2"
-                      style={{
-                        backgroundColor: scientist.glowColor + '30',
-                        borderColor: scientist.glowColor,
-                        boxShadow: `0 0 8px ${scientist.glowColor}`,
-                      }}
-                    />
-                    <span className="font-mono text-xs mb-1 block" style={{ color: scientist.glowColor }}>
-                      {item.year}
-                    </span>
-                    <p className="text-white/60 text-sm">{item.event}</p>
-                  </motion.div>
-                ))}
+                  ...(scientist.birthYear
+                    ? [{ year: scientist.birthYear, event: "Nascimento" }]
+                    : []),
+                  ...scientist.awards.map((a) => ({
+                    year: a.year,
+                    event: a.name,
+                  })),
+                  ...(scientist.deathYear
+                    ? [{ year: scientist.deathYear, event: "Legado eterno" }]
+                    : []),
+                ]
+                  .sort((a, b) => a.year - b.year)
+                  .slice(0, 6)
+                  .map((item, i) => (
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0, x: 20 }}
+                      animate={inView ? { opacity: 1, x: 0 } : {}}
+                      transition={{ delay: i * 0.1 + 0.4 }}
+                      className="relative"
+                    >
+                      <div
+                        className="absolute -left-8 top-1 w-3 h-3 rounded-full border-2"
+                        style={{
+                          backgroundColor: scientist.glowColor + "30",
+                          borderColor: scientist.glowColor,
+                          boxShadow: `0 0 8px ${scientist.glowColor}`,
+                        }}
+                      />
+                      <span
+                        className="font-mono text-xs mb-1 block"
+                        style={{ color: scientist.glowColor }}
+                      >
+                        {item.year}
+                      </span>
+                      <p className="text-white/60 text-sm">{item.event}</p>
+                    </motion.div>
+                  ))}
               </div>
             </div>
           </motion.div>
@@ -240,28 +293,39 @@ function BioSection({ scientist }: { scientist: ReturnType<typeof getScientistBy
 }
 
 // ---- DISCOVERY SECTION ----
-function DiscoverySection({ scientist }: { scientist: ReturnType<typeof getScientistBySlug> }) {
+function DiscoverySection({
+  scientist,
+}: {
+  scientist: ReturnType<typeof getScientistBySlug>;
+}) {
   if (!scientist) return null;
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-50px' });
+  const inView = useInView(ref, { once: true, margin: "-50px" });
 
-  const isMarie = scientist.slug === 'marie-curie';
-  const isRosalind = scientist.slug === 'rosalind-franklin';
-  const isKatherine = scientist.slug === 'katherine-johnson';
+  const isMarie = scientist.slug === "marie-curie";
+  const isRosalind = scientist.slug === "rosalind-franklin";
+  const isKatherine = scientist.slug === "katherine-johnson";
 
   return (
-    <section ref={ref} className="py-24 bg-[#0A0A1A] overflow-hidden">
+    <section
+      data-voice-section="descoberta"
+      ref={ref}
+      className="py-24 bg-[#0A0A1A] overflow-hidden"
+    >
       <div className="max-w-6xl mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           className="text-center mb-16"
         >
-          <span className="font-mono text-xs tracking-widest uppercase mb-4 block" style={{ color: scientist.glowColor }}>
+          <span
+            className="font-mono text-xs tracking-widest uppercase mb-4 block"
+            style={{ color: scientist.glowColor }}
+          >
             A Grande Descoberta
           </span>
           <h2 className="font-display font-bold text-white text-3xl md:text-4xl mb-4">
-            {scientist.mainDiscovery.split('.')[0]}
+            {scientist.mainDiscovery.split(".")[0]}
           </h2>
         </motion.div>
 
@@ -291,34 +355,12 @@ function DiscoverySection({ scientist }: { scientist: ReturnType<typeof getScien
               {scientist.mainDiscovery}
             </p>
 
-            {/* Experimentos */}
-            <div className="flex flex-col gap-3">
-              {scientist.experiments.map((exp, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={inView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ delay: i * 0.1 + 0.4 }}
-                  className="cosmos-card rounded-xl p-4 flex items-center gap-3"
-                >
-                  <div
-                    className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-                    style={{ backgroundColor: `${scientist.glowColor}20` }}
-                  >
-                    {exp.type === 'game' ? <Calculator size={14} style={{ color: scientist.glowColor }} /> :
-                     exp.type === 'interactive' ? <Atom size={14} style={{ color: scientist.glowColor }} /> :
-                     <Dna size={14} style={{ color: scientist.glowColor }} />}
-                  </div>
-                  <div>
-                    <p className="text-white font-semibold text-sm">{exp.title}</p>
-                    <p className="text-white/40 text-xs">{exp.description}</p>
-                  </div>
-                  <a href="/laboratorio" className="ml-auto">
-                    <ChevronRight size={14} className="text-white/30 hover:text-white transition-colors" />
-                  </a>
-                </motion.div>
-              ))}
-            </div>
+            <a
+              className="cosmos-btn inline-flex"
+              href={`/desafios?cientista=${scientist.slug}`}
+            >
+              Investigar com {scientist.name} →
+            </a>
           </motion.div>
         </div>
       </div>
@@ -327,13 +369,21 @@ function DiscoverySection({ scientist }: { scientist: ReturnType<typeof getScien
 }
 
 // ---- GENDER BARRIERS SECTION ----
-function GenderBarriersSection({ scientist }: { scientist: ReturnType<typeof getScientistBySlug> }) {
+function GenderBarriersSection({
+  scientist,
+}: {
+  scientist: ReturnType<typeof getScientistBySlug>;
+}) {
   if (!scientist) return null;
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-50px' });
+  const inView = useInView(ref, { once: true, margin: "-50px" });
 
   return (
-    <section ref={ref} className="py-24 relative overflow-hidden">
+    <section
+      data-voice-section="barreiras"
+      ref={ref}
+      className="py-24 relative overflow-hidden"
+    >
       <div className="absolute inset-0 bg-gradient-to-br from-red-950/30 via-black to-black" />
 
       <div className="relative max-w-6xl mx-auto px-4">
@@ -346,7 +396,7 @@ function GenderBarriersSection({ scientist }: { scientist: ReturnType<typeof get
             Gênero & Ciência
           </span>
           <h2 className="font-display font-bold text-white text-3xl md:text-4xl">
-            As Barreiras que Ela Quebrou
+            Contexto e reconhecimento
           </h2>
         </motion.div>
 
@@ -360,10 +410,15 @@ function GenderBarriersSection({ scientist }: { scientist: ReturnType<typeof get
                 animate={inView ? { opacity: 1, x: 0 } : {}}
                 transition={{ delay: i * 0.1 }}
                 className="flex items-start gap-3 p-4 rounded-xl"
-                style={{ background: 'rgba(239, 68, 68, 0.05)', border: '1px solid rgba(239, 68, 68, 0.15)' }}
+                style={{
+                  background: "rgba(239, 68, 68, 0.05)",
+                  border: "1px solid rgba(239, 68, 68, 0.15)",
+                }}
               >
                 <div className="w-1.5 h-1.5 rounded-full bg-[#EF4444] mt-2 flex-shrink-0" />
-                <p className="text-white/70 text-sm leading-relaxed">{barrier}</p>
+                <p className="text-white/70 text-sm leading-relaxed">
+                  {barrier}
+                </p>
               </motion.div>
             ))}
           </div>
@@ -375,23 +430,55 @@ function GenderBarriersSection({ scientist }: { scientist: ReturnType<typeof get
             transition={{ delay: 0.3 }}
             className="flex flex-col justify-center"
           >
-            <div className="relative p-8 rounded-2xl" style={{ background: 'rgba(239, 68, 68, 0.05)', border: '1px solid rgba(239, 68, 68, 0.2)' }}>
-              <div className="text-6xl text-[#EF4444]/20 font-display font-bold leading-none mb-4">"</div>
-              <p className="text-white/80 text-lg italic leading-relaxed mb-4">
-                {scientist.quote}
-              </p>
-              <p className="text-[#EF4444]/60 text-sm font-mono">— {scientist.name}</p>
-            </div>
+            {scientist.quote && (
+              <div
+                className="relative p-8 rounded-2xl"
+                style={{
+                  background: "rgba(239, 68, 68, 0.05)",
+                  border: "1px solid rgba(239, 68, 68, 0.2)",
+                }}
+              >
+                <div className="text-6xl text-[#EF4444]/20 font-display font-bold leading-none mb-4">
+                  "
+                </div>
+                <p className="text-white/80 text-lg italic leading-relaxed mb-4">
+                  {scientist.quote}
+                </p>
+                <p className="text-[#EF4444]/60 text-sm font-mono">
+                  — {scientist.name}
+                </p>
+              </div>
+            )}
 
             {/* Comparação */}
             <div className="mt-6 grid grid-cols-2 gap-4">
-              <div className="p-4 rounded-xl" style={{ background: 'rgba(0,191,255,0.05)', border: '1px solid rgba(0,191,255,0.15)' }}>
-                <p className="text-[#00BFFF] text-xs font-mono mb-2 uppercase tracking-wider">O que ela fez</p>
-                <p className="text-white/70 text-sm">{scientist.mainDiscovery.split('.')[0]}</p>
+              <div
+                className="p-4 rounded-xl"
+                style={{
+                  background: "rgba(0,191,255,0.05)",
+                  border: "1px solid rgba(0,191,255,0.15)",
+                }}
+              >
+                <p className="text-[#00BFFF] text-xs font-mono mb-2 uppercase tracking-wider">
+                  O que ela fez
+                </p>
+                <p className="text-white/70 text-sm">
+                  {scientist.mainDiscovery.split(".")[0]}
+                </p>
               </div>
-              <div className="p-4 rounded-xl" style={{ background: 'rgba(239,68,68,0.05)', border: '1px solid rgba(239,68,68,0.15)' }}>
-                <p className="text-[#EF4444] text-xs font-mono mb-2 uppercase tracking-wider">Como foi tratada</p>
-                <p className="text-white/70 text-sm">{scientist.genderBarriers[0]}</p>
+              <div
+                className="p-4 rounded-xl"
+                style={{
+                  background: "rgba(239,68,68,0.05)",
+                  border: "1px solid rgba(239,68,68,0.15)",
+                }}
+              >
+                <p className="text-[#EF4444] text-xs font-mono mb-2 uppercase tracking-wider">
+                  Contexto histórico
+                </p>
+                <p className="text-white/70 text-sm">
+                  {scientist.genderBarriers[0]}
+                </p>
               </div>
             </div>
           </motion.div>
@@ -402,26 +489,41 @@ function GenderBarriersSection({ scientist }: { scientist: ReturnType<typeof get
 }
 
 // ---- LEGACY SECTION ----
-function LegacySection({ scientist }: { scientist: ReturnType<typeof getScientistBySlug> }) {
+function LegacySection({
+  scientist,
+}: {
+  scientist: ReturnType<typeof getScientistBySlug>;
+}) {
   if (!scientist) return null;
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-50px' });
-  const isMarie = scientist.slug === 'marie-curie';
+  const inView = useInView(ref, { once: true, margin: "-50px" });
+  const isMarie = scientist.slug === "marie-curie";
 
   return (
-    <section ref={ref} className="py-24 bg-[#0A0A1A]">
+    <section
+      data-voice-section="legado"
+      ref={ref}
+      className="py-24 bg-[#0A0A1A]"
+    >
       <div className="max-w-6xl mx-auto px-4">
         {isMarie && (
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={inView ? { opacity: 1, scale: 1 } : {}}
             className="text-center mb-12 p-8 rounded-2xl badge-shine"
-            style={{ background: 'rgba(245,158,11,0.05)', border: '2px solid rgba(245,158,11,0.3)' }}
+            style={{
+              background: "rgba(245,158,11,0.05)",
+              border: "2px solid rgba(245,158,11,0.3)",
+            }}
           >
             <div className="text-4xl mb-3">👑</div>
-            <h3 className="font-display font-bold text-[#F59E0B] text-2xl mb-2">A GOAT da Ciência</h3>
+            <h3 className="font-display font-bold text-[#F59E0B] text-2xl mb-2">
+              Duas áreas, dois Nobels
+            </h3>
             <p className="text-white/60 max-w-2xl mx-auto">
-              Dois Nobels em ciências diferentes. Pioneira em radioatividade. Salvou vidas na WWI. Nenhuma outra pessoa fez isso. Marie Curie não é apenas a maior cientista mulher — ela é uma das maiores cientistas da história, ponto.
+              Seu Nobel de Física de 1903 reconheceu pesquisas sobre radiação; o
+              de Química de 1911, seu trabalho com polônio e rádio. Sua
+              trajetória conecta duas áreas do conhecimento.
             </p>
           </motion.div>
         )}
@@ -432,7 +534,9 @@ function LegacySection({ scientist }: { scientist: ReturnType<typeof getScientis
             initial={{ opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
           >
-            <h3 className="font-display font-bold text-white text-xl mb-6">Prêmios e Reconhecimentos</h3>
+            <h3 className="font-display font-bold text-white text-xl mb-6">
+              Prêmios e Reconhecimentos
+            </h3>
             <div className="flex flex-col gap-4">
               {scientist.awards.map((award, i) => (
                 <motion.div
@@ -443,11 +547,26 @@ function LegacySection({ scientist }: { scientist: ReturnType<typeof getScientis
                   className="cosmos-card rounded-xl p-4"
                 >
                   <div className="flex items-start gap-3">
-                    <Award size={16} style={{ color: scientist.glowColor }} className="mt-0.5 flex-shrink-0" />
+                    <Award
+                      size={16}
+                      style={{ color: scientist.glowColor }}
+                      className="mt-0.5 flex-shrink-0"
+                    />
                     <div>
-                      <p className="text-white font-semibold text-sm">{award.name}</p>
-                      <p className="font-mono text-xs mt-0.5 mb-1" style={{ color: scientist.glowColor }}>{award.year}</p>
-                      {award.description && <p className="text-white/40 text-xs">{award.description}</p>}
+                      <p className="text-white font-semibold text-sm">
+                        {award.name}
+                      </p>
+                      <p
+                        className="font-mono text-xs mt-0.5 mb-1"
+                        style={{ color: scientist.glowColor }}
+                      >
+                        {award.year}
+                      </p>
+                      {award.description && (
+                        <p className="text-white/40 text-xs">
+                          {award.description}
+                        </p>
+                      )}
                     </div>
                   </div>
                 </motion.div>
@@ -461,12 +580,19 @@ function LegacySection({ scientist }: { scientist: ReturnType<typeof getScientis
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.2 }}
           >
-            <h3 className="font-display font-bold text-white text-xl mb-6">O Mundo Hoje Graças a Ela</h3>
+            <h3 className="font-display font-bold text-white text-xl mb-6">
+              O Mundo Hoje Graças a Ela
+            </h3>
             <div
               className="p-6 rounded-2xl h-full"
-              style={{ background: `${scientist.glowColor}08`, border: `1px solid ${scientist.glowColor}20` }}
+              style={{
+                background: `${scientist.glowColor}08`,
+                border: `1px solid ${scientist.glowColor}20`,
+              }}
             >
-              <p className="text-white/70 leading-relaxed">{scientist.legacy}</p>
+              <p className="text-white/70 leading-relaxed">
+                {scientist.legacy}
+              </p>
             </div>
           </motion.div>
         </div>
@@ -476,15 +602,18 @@ function LegacySection({ scientist }: { scientist: ReturnType<typeof getScientis
 }
 
 // ---- SECRET SECTION ----
-function SecretSection({ scientist }: { scientist: ReturnType<typeof getScientistBySlug> }) {
-  const reduced = useReducedMotion();
+function SecretSection({
+  scientist,
+}: {
+  scientist: ReturnType<typeof getScientistBySlug>;
+}) {
   if (!scientist) return null;
   const [unlocked, setUnlocked] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-50px' });
+  const inView = useInView(ref, { once: true, margin: "-50px" });
 
   return (
-    <section ref={ref} className="py-24 bg-black">
+    <section data-voice-section="segredo" ref={ref} className="py-24 bg-black">
       <div className="max-w-3xl mx-auto px-4 text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -496,18 +625,35 @@ function SecretSection({ scientist }: { scientist: ReturnType<typeof getScientis
                 key="locked"
                 exit={{ opacity: 0, scale: 0.9 }}
                 className="cosmos-card rounded-2xl p-12 cursor-pointer group"
+                data-voice-unlock="true"
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setUnlocked(true);
+                  }
+                }}
                 onClick={() => setUnlocked(true)}
                 whileHover={{ scale: 1.02 }}
               >
                 <motion.div
                   animate={{ rotate: [0, -5, 5, 0] }}
-                  transition={{ duration: 2, repeat: reduced ? 0 : Infinity, ease: 'easeInOut' }}
+                  transition={{
+                    duration: 2,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
                   className="text-5xl mb-4"
                 >
                   🔒
                 </motion.div>
-                <h3 className="font-display font-bold text-white text-xl mb-2">Segredo Bloqueado</h3>
-                <p className="text-white/40 text-sm">Clique para desbloquear o segredo de {scientist.name}</p>
+                <h3 className="font-display font-bold text-white text-xl mb-2">
+                  Segredo Bloqueado
+                </h3>
+                <p className="text-white/40 text-sm">
+                  Clique para desbloquear o segredo de {scientist.name}
+                </p>
                 <div className="mt-4 flex items-center justify-center gap-2 text-white/30 text-xs font-mono">
                   <Lock size={12} />
                   Curiosidade secreta disponível
@@ -533,15 +679,26 @@ function SecretSection({ scientist }: { scientist: ReturnType<typeof getScientis
                 </motion.div>
                 <div className="flex items-center justify-center gap-2 mb-4">
                   <Unlock size={14} style={{ color: scientist.glowColor }} />
-                  <span className="font-mono text-xs uppercase tracking-widest" style={{ color: scientist.glowColor }}>
+                  <span
+                    className="font-mono text-xs uppercase tracking-widest"
+                    style={{ color: scientist.glowColor }}
+                  >
                     Segredo Desbloqueado
                   </span>
                 </div>
-                <h3 className="font-display font-bold text-white text-xl mb-4">Curiosidade</h3>
-                <p className="text-white/70 leading-relaxed mb-6">{scientist.funFact}</p>
+                <h3 className="font-display font-bold text-white text-xl mb-4">
+                  Curiosidade
+                </h3>
+                <p className="text-white/70 leading-relaxed mb-6">
+                  {scientist.funFact}
+                </p>
                 <div className="border-t border-white/10 pt-6">
-                  <p className="font-mono text-xs uppercase tracking-widest text-white/30 mb-3">Fato Secreto</p>
-                  <p className="text-white/60 leading-relaxed italic">{scientist.secretFact}</p>
+                  <p className="font-mono text-xs uppercase tracking-widest text-white/30 mb-3">
+                    Fato Secreto
+                  </p>
+                  <p className="text-white/60 leading-relaxed italic">
+                    {scientist.secretFact}
+                  </p>
                 </div>
               </motion.div>
             )}
@@ -554,7 +711,6 @@ function SecretSection({ scientist }: { scientist: ReturnType<typeof getScientis
 
 // ---- VISUALIZAÇÕES ANIMADAS ----
 function AtomVisualization({ color }: { color: string }) {
-  const reduced = useReducedMotion();
   return (
     <div className="relative w-64 h-64 flex items-center justify-center">
       {/* Núcleo */}
@@ -568,9 +724,9 @@ function AtomVisualization({ color }: { color: string }) {
           key={i}
           className="absolute rounded-full border"
           style={{
-            width: r * 2 + 'px',
-            height: r * 2 + 'px',
-            borderColor: color + '40',
+            width: r * 2 + "px",
+            height: r * 2 + "px",
+            borderColor: color + "40",
             transform: `rotate(${i * 60}deg)`,
           }}
         >
@@ -579,12 +735,12 @@ function AtomVisualization({ color }: { color: string }) {
             style={{
               backgroundColor: color,
               boxShadow: `0 0 10px ${color}`,
-              top: '-8px',
-              left: '50%',
-              marginLeft: '-8px',
+              top: "-8px",
+              left: "50%",
+              marginLeft: "-8px",
             }}
             animate={{ rotate: [0, 360] }}
-            transition={{ duration: 3 + i, repeat: reduced ? 0 : Infinity, ease: 'linear' }}
+            transition={{ duration: 3 + i, repeat: Infinity, ease: "linear" }}
           />
         </div>
       ))}
@@ -594,66 +750,71 @@ function AtomVisualization({ color }: { color: string }) {
 
 function DNAVisualization({ color }: { color: string }) {
   return (
-    <div className="relative w-64 h-64 flex items-center justify-center overflow-hidden">
+    <figure className="w-full max-w-[440px] text-center">
       <img
-        src="https://d2xsxph8kpxj0f.cloudfront.net/310519663427829672/MJJG3bn6kPnd4WvC8Ncr2w/dna-helix-F898wcjfETFR7TfDa93dug.webp"
-        alt="DNA Helix"
-        className="w-full h-full object-cover rounded-2xl"
-        style={{ filter: `hue-rotate(${color === '#A855F7' ? '0deg' : '180deg'})` }}
+        src="/illustrations/dna-dupla-helice.webp"
+        alt="Representação artística da dupla hélice do DNA em azul e violeta"
+        width="1254"
+        height="1254"
+        loading="lazy"
+        className="w-full aspect-square object-cover rounded-2xl"
+        style={{ border: `1px solid ${color}30` }}
       />
-      <div
-        className="absolute inset-0 rounded-2xl"
-        style={{ background: `radial-gradient(circle, transparent 40%, ${color}20 100%)` }}
-      />
-    </div>
+      <figcaption className="mt-3 text-xs text-white/60">
+        Representação artística gerada por IA. A Foto 51 é uma imagem de
+        difração de raios-X.
+      </figcaption>
+    </figure>
   );
 }
 
 function OrbitVisualization({ color }: { color: string }) {
-  const reduced = useReducedMotion();
   return (
     <div className="relative w-64 h-64 flex items-center justify-center">
       {/* Terra */}
       <div
         className="absolute w-16 h-16 rounded-full"
-        style={{ backgroundColor: '#1a4a8a', boxShadow: '0 0 20px #1a4a8a' }}
+        style={{ backgroundColor: "#1a4a8a", boxShadow: "0 0 20px #1a4a8a" }}
       />
       {/* Órbita */}
       <div
         className="absolute w-56 h-56 rounded-full border"
-        style={{ borderColor: color + '30' }}
+        style={{ borderColor: color + "30" }}
       />
       {/* Foguete */}
       <motion.div
         className="absolute"
-        style={{ width: '56px', height: '56px' }}
+        style={{ width: "56px", height: "56px" }}
         animate={{ rotate: [0, 360] }}
-        transition={{ duration: 8, repeat: reduced ? 0 : Infinity, ease: 'linear' }}
+        transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
       >
         <div
           className="absolute w-4 h-4 rounded-full"
           style={{
             backgroundColor: color,
             boxShadow: `0 0 10px ${color}`,
-            top: '0px',
-            left: '50%',
-            marginLeft: '-8px',
+            top: "0px",
+            left: "50%",
+            marginLeft: "-8px",
           }}
         />
       </motion.div>
       {/* Trajetória */}
       <motion.div
         className="absolute w-56 h-56 rounded-full border-2 border-dashed"
-        style={{ borderColor: color + '40' }}
+        style={{ borderColor: color + "40" }}
         animate={{ rotate: [0, 360] }}
-        transition={{ duration: 20, repeat: reduced ? 0 : Infinity, ease: 'linear' }}
+        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
       />
     </div>
   );
 }
 
-function GenericVisualization({ scientist }: { scientist: ReturnType<typeof getScientistBySlug> }) {
-  const reduced = useReducedMotion();
+function GenericVisualization({
+  scientist,
+}: {
+  scientist: ReturnType<typeof getScientistBySlug>;
+}) {
   if (!scientist) return null;
   return (
     <div className="relative w-64 h-64 flex items-center justify-center">
@@ -665,8 +826,11 @@ function GenericVisualization({ scientist }: { scientist: ReturnType<typeof getS
         }}
       />
       <div className="absolute inset-0 flex items-center justify-center">
-        <span className="text-4xl font-display font-bold" style={{ color: scientist.glowColor }}>
-          {scientist.name.split(' ')[0][0]}
+        <span
+          className="text-4xl font-display font-bold"
+          style={{ color: scientist.glowColor }}
+        >
+          {scientist.name.split(" ")[0][0]}
         </span>
       </div>
       {Array.from({ length: 8 }).map((_, i) => (
@@ -675,15 +839,15 @@ function GenericVisualization({ scientist }: { scientist: ReturnType<typeof getS
           className="absolute w-2 h-2 rounded-full"
           style={{ backgroundColor: scientist.glowColor }}
           animate={{
-            x: [0, Math.cos(i * 45 * Math.PI / 180) * 80],
-            y: [0, Math.sin(i * 45 * Math.PI / 180) * 80],
+            x: [0, Math.cos((i * 45 * Math.PI) / 180) * 80],
+            y: [0, Math.sin((i * 45 * Math.PI) / 180) * 80],
             opacity: [1, 0],
           }}
           transition={{
             duration: 2,
-            repeat: reduced ? 0 : Infinity,
+            repeat: Infinity,
             delay: i * 0.25,
-            ease: 'easeOut',
+            ease: "easeOut",
           }}
         />
       ))}
@@ -693,20 +857,15 @@ function GenericVisualization({ scientist }: { scientist: ReturnType<typeof getS
 
 // ---- MAIN PAGE ----
 export default function ScientistDetail() {
-  const reduced = useReducedMotion();
-  const [match, params] = useRoute('/cientistas/:slug');
+  const [match, params] = useRoute("/cientistas/:slug");
   const [isMarieLab, setIsMarieLab] = useState(false);
   const [labDone, setLabDone] = useState(false);
 
-  const scientist = match && params?.slug ? getScientistBySlug(params.slug) : null;
-  const isMarie = scientist?.slug === 'marie-curie';
+  const scientist =
+    match && params?.slug ? getScientistBySlug(params.slug) : null;
+  const isMarie = scientist?.slug === "marie-curie";
 
   useEffect(() => {
-    if (!isMarie || reduced) {
-      setIsMarieLab(false);
-      setLabDone(false);
-      return;
-    }
     if (isMarie) {
       setIsMarieLab(true);
       const timer = setTimeout(() => {
@@ -715,16 +874,29 @@ export default function ScientistDetail() {
       }, 3000);
       return () => clearTimeout(timer);
     }
-  }, [isMarie, reduced]);
+  }, [isMarie]);
 
-  if (!scientist) return <NotFound profile />;
+  if (scientist?.slug === "helcy-galindo") return <HelcyResearch />;
+
+  if (!scientist) {
+    return (
+      <div className="min-h-screen bg-black flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-white font-mono mb-4">
+            Cientista não encontrada
+          </h1>
+          <a href="/cientistas" className="cosmos-btn text-xs">
+            Ver todas
+          </a>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-black">
       {/* Marie Curie: Modo Laboratório Noturno */}
-      <AnimatePresence>
-        {isMarieLab && <NightLaboratory />}
-      </AnimatePresence>
+      <AnimatePresence>{isMarieLab && <NightLaboratory />}</AnimatePresence>
 
       {/* Frascos brilhando na página */}
       {isMarie && labDone && <GlowingFrascos />}
@@ -735,31 +907,14 @@ export default function ScientistDetail() {
       <DiscoverySection scientist={scientist} />
       <GenderBarriersSection scientist={scientist} />
       <LegacySection scientist={scientist} />
-      <aside aria-label="Para saber mais" className="max-w-3xl mx-auto px-6 py-8">
-        <h2 className="font-display text-xl text-white mb-3">Para saber mais</h2>
-        <a href={scientist.reference.url} className="text-sky-300 underline underline-offset-4">
-          {scientist.name} · {scientist.reference.institution}
-        </a>
-        {scientist.slug === "rosalind-franklin" && (
-          <a className="block mt-4 text-sky-300 underline underline-offset-4"
-            href="https://www.nasa.gov/image-article/mars-2020-rover-gets-name-perseverance/">
-            A escolha do nome Perseverance · NASA
-          </a>
-        )}
-      </aside>
       <SecretSection scientist={scientist} />
-
-      {/* Nobel Badge para Marie Curie */}
-      {isMarie && labDone && (
-        <div className="fixed top-32 left-1/2 -translate-x-1/2 z-40">
-          <NobelBadge />
-        </div>
-      )}
 
       {/* Related scientists */}
       <section className="py-16 bg-[#0A0A1A]">
         <div className="max-w-6xl mx-auto px-4">
-          <h3 className="font-display font-bold text-white text-xl mb-8">Outras Pioneiras</h3>
+          <h3 className="font-display font-bold text-white text-xl mb-8">
+            Outras Pioneiras
+          </h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {/* Show 3 other scientists */}
             {scientists
@@ -770,10 +925,15 @@ export default function ScientistDetail() {
                   <div className="cosmos-card rounded-xl p-4 flex items-center gap-3 hover:border-white/20 transition-all">
                     <div
                       className="w-3 h-3 rounded-full flex-shrink-0 animate-star-pulse"
-                      style={{ backgroundColor: s.glowColor, boxShadow: `0 0 8px ${s.glowColor}` }}
+                      style={{
+                        backgroundColor: s.glowColor,
+                        boxShadow: `0 0 8px ${s.glowColor}`,
+                      }}
                     />
                     <div>
-                      <p className="text-white font-semibold text-sm">{s.name}</p>
+                      <p className="text-white font-semibold text-sm">
+                        {s.name}
+                      </p>
                       <p className="text-white/40 text-xs">{s.fieldCategory}</p>
                     </div>
                     <ChevronRight size={14} className="text-white/20 ml-auto" />
@@ -784,6 +944,31 @@ export default function ScientistDetail() {
         </div>
       </section>
 
+      {scientistSources[scientist.slug] && (
+        <section
+          className="max-w-6xl mx-auto px-4 py-12"
+          data-voice-section="fontes"
+          aria-label="Fontes consultadas"
+        >
+          <h2 className="font-display text-2xl text-white mb-4">
+            Fontes para continuar a pesquisa
+          </h2>
+          <ul className="clue-list">
+            {scientistSources[scientist.slug].map((source) => (
+              <li key={source.url}>
+                <a
+                  className="challenge-link"
+                  href={source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {source.label} ↗
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <Footer />
     </div>
   );

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "pnpm build",
+  "outputDirectory": "client/dist",
+  "rewrites": [
+    {
+      "source": "/api/presentation",
+      "destination": "/api/presentation"
+    },
+    {
+      "source": "/guia.html",
+      "destination": "/guia.html"
+    },
+    {
+      "source": "/guia-apresentadores.txt",
+      "destination": "/guia-apresentadores.txt"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "installCommand": "pnpm install --frozen-lockfile"
+}

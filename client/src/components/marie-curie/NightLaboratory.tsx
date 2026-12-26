@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion } from "framer-motion";
 
 interface Frasco {
   id: number;
@@ -31,9 +31,13 @@ export default function NightLaboratory() {
         transition={{ duration: 0.5 }}
         className="absolute top-1/4 left-1/2 -translate-x-1/2 text-center"
       >
-        <p className="text-cyan-400 text-sm font-mono tracking-widest mb-2">Entrando no laboratório de</p>
+        <p className="text-cyan-400 text-sm font-mono tracking-widest mb-2">
+          Entrando no laboratório de
+        </p>
         <h1 className="text-4xl font-bold text-white mb-2">Marie Curie</h1>
-        <p className="text-cyan-300 text-xs font-mono">Paris, 1898 · Laboratório Noturno</p>
+        <p className="text-cyan-300 text-xs font-mono">
+          Paris, 1898 · Laboratório Noturno
+        </p>
       </motion.div>
 
       {/* Frascos brilhando */}
@@ -47,7 +51,7 @@ export default function NightLaboratory() {
           style={{
             left: `${frasco.x}%`,
             top: `${frasco.y}%`,
-            transform: 'translate(-50%, -50%)',
+            transform: "translate(-50%, -50%)",
           }}
         >
           {/* Frasco */}
@@ -62,8 +66,9 @@ export default function NightLaboratory() {
             transition={{ duration: 2, repeat: Infinity }}
             className="w-12 h-16 bg-gradient-to-b from-cyan-400 to-blue-600 rounded-lg relative"
             style={{
-              background: 'linear-gradient(135deg, rgba(0,191,255,0.4) 0%, rgba(0,100,200,0.6) 100%)',
-              border: '2px solid rgba(0,191,255,0.8)',
+              background:
+                "linear-gradient(135deg, rgba(0,191,255,0.4) 0%, rgba(0,100,200,0.6) 100%)",
+              border: "2px solid rgba(0,191,255,0.8)",
             }}
           >
             {/* Brilho interno */}
@@ -83,8 +88,9 @@ export default function NightLaboratory() {
             transition={{ duration: 2, repeat: Infinity }}
             className="absolute inset-0 rounded-lg"
             style={{
-              background: 'radial-gradient(circle, rgba(0,191,255,0.5) 0%, transparent 70%)',
-              filter: 'blur(8px)',
+              background:
+                "radial-gradient(circle, rgba(0,191,255,0.5) 0%, transparent 70%)",
+              filter: "blur(8px)",
             }}
           />
         </motion.div>
@@ -110,7 +116,7 @@ export default function NightLaboratory() {
           }}
           className="absolute w-1 h-1 bg-cyan-400 rounded-full"
           style={{
-            filter: 'blur(1px)',
+            filter: "blur(1px)",
           }}
         />
       ))}

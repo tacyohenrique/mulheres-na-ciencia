@@ -1,0 +1,118 @@
+[
+  {
+    "id": "marie-curie",
+    "name": {
+      "value": "Marie Curie",
+      "synonyms": []
+    }
+  },
+  {
+    "id": "rosalind-franklin",
+    "name": {
+      "value": "Rosalind Franklin",
+      "synonyms": []
+    }
+  },
+  {
+    "id": "ada-lovelace",
+    "name": {
+      "value": "Ada Lovelace",
+      "synonyms": []
+    }
+  },
+  {
+    "id": "katherine-johnson",
+    "name": {
+      "value": "Katherine Johnson",
+      "synonyms": []
+    }
+  },
+  {
+    "id": "emmy-noether",
+    "name": {
+      "value": "Emmy Noether",
+      "synonyms": []
+    }
+  },
+  {
+    "id": "lise-meitner",
+    "name": {
+      "value": "Lise Meitner",
+      "synonyms": []
+    }
+  },
+  {
+    "id": "grace-hopper",
+    "name": {
+      "value": "Grace Hopper",
+      "synonyms": []
+    }
+  },
+  {
+    "id": "hedy-lamarr",
+    "name": {
+      "value": "Hedy Lamarr",
+      "synonyms": []
+    }
+  },
+  {
+    "id": "chien-shiung-wu",
+    "name": {
+      "value": "Chien-Shiung Wu",
+      "synonyms": []
+    }
+  },
+  {
+    "id": "dorothy-hodgkin",
+    "name": {
+      "value": "Dorothy Hodgkin",
+      "synonyms": []
+    }
+  },
+  {
+    "id": "barbara-mcclintock",
+    "name": {
+      "value": "Barbara McClintock",
+      "synonyms": []
+    }
+  },
+  {
+    "id": "vera-rubin",
+    "name": {
+      "value": "Vera Rubin",
+      "synonyms": []
+    }
+  },
+  {
+    "id": "tu-youyou",
+    "name": {
+      "value": "Tu Youyou",
+      "synonyms": []
+    }
+  },
+  {
+    "id": "mae-jemison",
+    "name": {
+      "value": "Mae Jemison",
+      "synonyms": []
+    }
+  },
+  {
+    "id": "cecilia-payne",
+    "name": {
+      "value": "Cecilia Payne",
+      "synonyms": []
+    }
+  },
+  {
+    "id": "helcy-galindo",
+    "name": {
+      "value": "Helcy Galindo",
+      "synonyms": [
+        "Helcy",
+        "professora Helcy",
+        "Helci"
+      ]
+    }
+  }
+]

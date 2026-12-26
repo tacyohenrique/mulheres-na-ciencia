@@ -1,12 +1,11 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
-
 /* ============================================================
    DESIGN SYSTEM: Cosmos Noir — Descoberta Luminosa
    Filosofia: Escuridão como tela, luz como narrativa
    Fontes: Space Grotesk (display) + Inter (body) + JetBrains Mono (dados)
    ============================================================ */
-
 
 @custom-variant dark (&:is(.dark *));
 
@@ -60,13 +59,13 @@
   --radius: 0.5rem;
 
   /* Custom Cosmos Variables */
-  --cosmos-blue: #00BFFF;
-  --cosmos-gold: #F59E0B;
-  --cosmos-purple: #A855F7;
-  --cosmos-red: #EF4444;
-  --cosmos-green: #4ADE80;
+  --cosmos-blue: #00bfff;
+  --cosmos-gold: #f59e0b;
+  --cosmos-purple: #a855f7;
+  --cosmos-red: #ef4444;
+  --cosmos-green: #4ade80;
   --cosmos-bg: #000000;
-  --cosmos-bg-deep: #0A0A1A;
+  --cosmos-bg-deep: #0a0a1a;
   --cosmos-surface: rgba(255, 255, 255, 0.03);
   --cosmos-border: rgba(255, 255, 255, 0.08);
 }
@@ -83,25 +82,30 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: 'Inter', sans-serif;
+    font-family: "Inter", sans-serif;
     background-color: #000000;
     color: #ffffff;
     overflow-x: hidden;
     cursor: default;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Space Grotesk', sans-serif;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Space Grotesk", sans-serif;
     font-weight: 700;
     letter-spacing: -0.02em;
   }
 
   .font-display {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: "Space Grotesk", sans-serif;
   }
 
   .font-mono {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: "JetBrains Mono", monospace;
   }
 
   button:not(:disabled),
@@ -161,35 +165,45 @@
 
   /* Glow Effects */
   .glow-blue {
-    box-shadow: 0 0 20px rgba(0, 191, 255, 0.4), 0 0 60px rgba(0, 191, 255, 0.15);
+    box-shadow:
+      0 0 20px rgba(0, 191, 255, 0.4),
+      0 0 60px rgba(0, 191, 255, 0.15);
   }
 
   .glow-gold {
-    box-shadow: 0 0 20px rgba(245, 158, 11, 0.4), 0 0 60px rgba(245, 158, 11, 0.15);
+    box-shadow:
+      0 0 20px rgba(245, 158, 11, 0.4),
+      0 0 60px rgba(245, 158, 11, 0.15);
   }
 
   .glow-purple {
-    box-shadow: 0 0 20px rgba(168, 85, 247, 0.4), 0 0 60px rgba(168, 85, 247, 0.15);
+    box-shadow:
+      0 0 20px rgba(168, 85, 247, 0.4),
+      0 0 60px rgba(168, 85, 247, 0.15);
   }
 
   .text-glow-blue {
-    text-shadow: 0 0 20px rgba(0, 191, 255, 0.8), 0 0 40px rgba(0, 191, 255, 0.4);
+    text-shadow:
+      0 0 20px rgba(0, 191, 255, 0.8),
+      0 0 40px rgba(0, 191, 255, 0.4);
   }
 
   .text-glow-gold {
-    text-shadow: 0 0 20px rgba(245, 158, 11, 0.8), 0 0 40px rgba(245, 158, 11, 0.4);
+    text-shadow:
+      0 0 20px rgba(245, 158, 11, 0.8),
+      0 0 40px rgba(245, 158, 11, 0.4);
   }
 
   /* Gradient Text */
   .gradient-text-blue {
-    background: linear-gradient(135deg, #00BFFF, #818CF8);
+    background: linear-gradient(135deg, #00bfff, #818cf8);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
   .gradient-text-gold {
-    background: linear-gradient(135deg, #F59E0B, #FDE68A);
+    background: linear-gradient(135deg, #f59e0b, #fde68a);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -214,7 +228,7 @@
     border: 1px solid rgba(255, 255, 255, 0.3);
     color: white;
     padding: 0.75rem 2rem;
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: "Space Grotesk", sans-serif;
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -225,7 +239,7 @@
   }
 
   .cosmos-btn::before {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     background: white;
@@ -253,54 +267,110 @@
 
   /* Star Pulse Animation */
   @keyframes star-pulse {
-    0%, 100% { opacity: 0.6; transform: scale(1); }
-    50% { opacity: 1; transform: scale(1.2); }
+    0%,
+    100% {
+      opacity: 0.6;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.2);
+    }
   }
 
   @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-20px); }
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
   }
 
   @keyframes glow-pulse {
-    0%, 100% { box-shadow: 0 0 20px currentColor; }
-    50% { box-shadow: 0 0 40px currentColor, 0 0 80px currentColor; }
+    0%,
+    100% {
+      box-shadow: 0 0 20px currentColor;
+    }
+    50% {
+      box-shadow:
+        0 0 40px currentColor,
+        0 0 80px currentColor;
+    }
   }
 
   @keyframes warp-ray {
-    0% { transform: scaleX(0); opacity: 1; }
-    100% { transform: scaleX(1); opacity: 0; }
+    0% {
+      transform: scaleX(0);
+      opacity: 1;
+    }
+    100% {
+      transform: scaleX(1);
+      opacity: 0;
+    }
   }
 
   @keyframes particle-float {
-    0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
-    10% { opacity: 1; }
-    90% { opacity: 1; }
-    100% { transform: translateY(-100vh) translateX(50px) rotate(360deg); opacity: 0; }
+    0% {
+      transform: translateY(0) translateX(0) rotate(0deg);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-100vh) translateX(50px) rotate(360deg);
+      opacity: 0;
+    }
   }
 
   @keyframes count-up {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   @keyframes shimmer {
-    0% { background-position: -200% center; }
-    100% { background-position: 200% center; }
+    0% {
+      background-position: -200% center;
+    }
+    100% {
+      background-position: 200% center;
+    }
   }
 
   @keyframes orbit {
-    from { transform: rotate(0deg) translateX(60px) rotate(0deg); }
-    to { transform: rotate(360deg) translateX(60px) rotate(-360deg); }
+    from {
+      transform: rotate(0deg) translateX(60px) rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg) translateX(60px) rotate(-360deg);
+    }
   }
 
   @keyframes radioactive-glow {
-    0%, 100% { 
-      box-shadow: 0 0 10px #00BFFF, 0 0 20px #00BFFF, 0 0 40px rgba(0, 191, 255, 0.5);
+    0%,
+    100% {
+      box-shadow:
+        0 0 10px #00bfff,
+        0 0 20px #00bfff,
+        0 0 40px rgba(0, 191, 255, 0.5);
       filter: brightness(1);
     }
-    50% { 
-      box-shadow: 0 0 20px #00BFFF, 0 0 40px #00BFFF, 0 0 80px rgba(0, 191, 255, 0.8);
+    50% {
+      box-shadow:
+        0 0 20px #00bfff,
+        0 0 40px #00bfff,
+        0 0 80px rgba(0, 191, 255, 0.8);
       filter: brightness(1.3);
     }
   }
@@ -322,7 +392,12 @@
   }
 
   .animate-shimmer {
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.1),
+      transparent
+    );
     background-size: 200% 100%;
     animation: shimmer 2s infinite;
   }
@@ -333,12 +408,14 @@
   }
 
   .radioactive::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: -4px;
     border-radius: inherit;
     background: transparent;
-    box-shadow: 0 0 15px #00BFFF, 0 0 30px rgba(0, 191, 255, 0.5);
+    box-shadow:
+      0 0 15px #00bfff,
+      0 0 30px rgba(0, 191, 255, 0.5);
     animation: radioactive-glow 2s ease-in-out infinite;
     pointer-events: none;
   }
@@ -364,13 +441,22 @@
 
   /* Timeline */
   .timeline-line {
-    background: linear-gradient(90deg, transparent, rgba(0, 191, 255, 0.5), transparent);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(0, 191, 255, 0.5),
+      transparent
+    );
   }
 
   /* DNA helix animation */
   @keyframes dna-rotate {
-    from { transform: rotateY(0deg); }
-    to { transform: rotateY(360deg); }
+    from {
+      transform: rotateY(0deg);
+    }
+    to {
+      transform: rotateY(360deg);
+    }
   }
 
   .dna-helix {
@@ -389,20 +475,29 @@
   }
 
   .badge-shine::after {
-    content: '';
+    content: "";
     position: absolute;
     top: -50%;
     left: -75%;
     width: 50%;
     height: 200%;
-    background: linear-gradient(to right, transparent, rgba(255,255,255,0.3), transparent);
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent
+    );
     transform: skewX(-20deg);
     animation: badge-shine-anim 3s infinite;
   }
 
   @keyframes badge-shine-anim {
-    0% { left: -75%; }
-    100% { left: 125%; }
+    0% {
+      left: -75%;
+    }
+    100% {
+      left: 125%;
+    }
   }
 
   /* Particle canvas */
@@ -416,7 +511,9 @@
   .section-fade-in {
     opacity: 0;
     transform: translateY(30px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
+    transition:
+      opacity 0.8s ease,
+      transform 0.8s ease;
   }
 
   .section-fade-in.visible {
@@ -425,11 +522,798 @@
   }
 }
 
+/* Estação 5: new flows share the existing Cosmos tokens. */
+:root {
+  --scroll-thumb: #497085;
+  --scroll-track: var(--cosmos-bg-deep);
+  --scroll-hover: var(--cosmos-blue);
+}
+* {
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+  scrollbar-width: thin;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scroll-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-hover);
+}
+a,
+button {
+  touch-action: manipulation;
+}
+button,
+a[href] {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--cosmos-blue);
+  outline-offset: 4px;
+}
+textarea {
+  resize: none;
+}
+.science-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px max(20px, calc((100vw - 1152px) / 2));
+  background: rgba(0, 0, 0, 0.95);
+  border-bottom: 1px solid var(--border);
+}
+.science-logo {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: var(--cosmos-blue);
+  font-family: "Space Grotesk", sans-serif;
+  line-height: 1.1;
+  font-weight: 700;
+}
+.science-logo span {
+  color: white;
+}
+.science-logo small {
+  display: block;
+  letter-spacing: 0.18em;
+  color: var(--cosmos-blue);
+  font-size: 11px;
+  margin-top: 4px;
+}
+.science-links {
+  display: flex;
+  gap: 24px;
+}
+.science-links a {
+  color: #d2d9e2;
+  font-size: 14px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.science-links a:hover,
+.science-links a[aria-current] {
+  color: var(--cosmos-blue);
+}
+.science-menu {
+  display: none;
+  min-width: 44px;
+  min-height: 44px;
+}
+.challenge-page {
+  max-width: 1152px;
+  padding: 64px 24px;
+  margin: auto;
+  min-height: 70vh;
+}
+.challenge-page h1 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 12px 0 24px;
+}
+.challenge-eyebrow {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--cosmos-blue);
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
+.challenge-intro {
+  font-size: 18px;
+  max-width: 720px;
+  line-height: 1.7;
+  color: #d2d9e2;
+  margin-bottom: 24px;
+}
+.challenge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 32px 0;
+}
+.challenge-card {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--cosmos-bg-deep);
+  align-items: center;
+}
+.challenge-card:hover {
+  border-color: var(--cosmos-blue);
+}
+.challenge-card img {
+  width: 88px;
+  height: 112px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.challenge-card h2,
+.challenge-sheet h2,
+.helcy-highlight h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 12px;
+}
+.challenge-card p {
+  color: #d2d9e2;
+}
+.challenge-card span {
+  font-size: 13px;
+  color: var(--cosmos-gold);
+}
+.challenge-sheet {
+  display: block;
+  padding: 32px;
+  background: var(--cosmos-bg-deep);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--cosmos-blue);
+  border-radius: 16px;
+  margin-top: 24px;
+}
+.challenge-sheet p {
+  line-height: 1.7;
+  color: #d2d9e2;
+}
+.challenge-options {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0;
+}
+.challenge-options button {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  padding: 18px;
+  text-align: left;
+  border-radius: 8px;
+  min-height: 56px;
+  color: #e7edf2;
+}
+.challenge-options button:hover:enabled {
+  border-color: var(--cosmos-blue);
+  background: rgba(0, 191, 255, 0.08);
+}
+.challenge-options .answer-correct {
+  border-color: var(--cosmos-green);
+  color: var(--cosmos-green);
+  opacity: 1;
+}
+.challenge-options .answer-wrong {
+  border-color: var(--cosmos-gold);
+}
+.challenge-feedback {
+  min-height: 110px;
+  padding: 12px 0;
+}
+.challenge-feedback strong {
+  color: var(--cosmos-gold);
+}
+.challenge-steps {
+  display: flex;
+  gap: 24px;
+  font-size: 13px;
+  color: #a1adba;
+  margin: 16px 0 24px;
+}
+.challenge-steps .current {
+  color: var(--cosmos-blue);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.clue-list {
+  list-style: decimal;
+  padding-left: 24px;
+  line-height: 1.8;
+  color: #d2d9e2;
+  min-height: 100px;
+}
+.challenge-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--cosmos-blue);
+  font-size: 14px;
+  padding: 8px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.challenge-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  margin-top: 24px;
+}
+.challenge-footnote {
+  font-size: 14px;
+  color: #a1adba;
+  margin-top: 36px;
+}
+.helcy-highlight {
+  max-width: 1152px;
+  margin: 48px auto;
+  padding: 40px 24px;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 32px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.helcy-highlight p {
+  color: #d2d9e2;
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+.helcy-specimen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  color: var(--cosmos-blue);
+  min-height: 220px;
+}
+.helcy-specimen svg {
+  width: 200px;
+  height: 200px;
+  opacity: 0.55;
+}
+.helcy-specimen span {
+  position: absolute;
+  bottom: 0;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-align: center;
+}
+.science-footer {
+  max-width: 1152px;
+  margin: auto;
+  padding: 40px 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  color: #a1adba;
+}
+.science-footer strong {
+  color: white;
+}
+.science-footer > div:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.science-footer a:hover {
+  color: var(--cosmos-blue);
+}
+@media (max-width: 900px) {
+  .science-menu {
+    display: grid;
+    place-items: center;
+  }
+  .science-links {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background: var(--cosmos-bg-deep);
+    border-bottom: 1px solid var(--border);
+  }
+  .science-links.is-open {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+@media (max-width: 640px) {
+  .challenge-grid {
+    grid-template-columns: 1fr;
+  }
+  .challenge-page {
+    padding: 36px 18px;
+  }
+  .challenge-sheet {
+    padding: 22px;
+  }
+  .challenge-card {
+    padding: 16px;
+    gap: 14px;
+  }
+  .challenge-card img {
+    width: 64px;
+    height: 88px;
+  }
+  .challenge-card h2 {
+    font-size: 20px;
+  }
+  .helcy-highlight {
+    grid-template-columns: 1fr;
+  }
+  .helcy-specimen {
+    display: none;
+  }
+  .science-footer {
+    flex-direction: column;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
 }
+@media (forced-colors: active) {
+  * {
+    scrollbar-color: auto;
+  }
+  .challenge-options button,
+  .challenge-sheet,
+  .challenge-card {
+    border-color: CanvasText;
+  }
+}
+
+.memory-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-block: 24px;
+}
+.memory-card {
+  min-height: 140px;
+  padding: 14px;
+  background: #080d18;
+  border: 1px solid var(--cosmos-blue);
+  border-radius: 12px;
+  color: #a5e7ff;
+  font-size: 14px;
+}
+.memory-card span {
+  font-size: 32px;
+}
+.memory-card small {
+  display: block;
+  font-size: 12px;
+}
+.memory-card.revealed {
+  background: #152238;
+  color: #fff;
+}
+.memory-card:disabled {
+  opacity: 1;
+}
+.timeline-game {
+  list-style: decimal;
+  padding-left: 24px;
+  margin-block: 24px;
+}
+.timeline-game li {
+  padding: 12px;
+  border-bottom: 1px solid #334155;
+}
+.timeline-game li > div {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.timeline-game button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid #64748b;
+  border-radius: 8px;
+  background: #080d18;
+  color: #fff;
+}
+.helcy-star-link {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  width: 64px;
+  height: 64px;
+  background: #84cc16;
+  box-shadow: 0 0 0 20px rgba(132, 204, 22, 0.08);
+  text-align: center;
+}
+.helcy-star-link strong,
+.helcy-star-link small {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  text-shadow: 0 2px 5px #000;
+}
+.helcy-star-link strong {
+  top: calc(100% + 12px);
+  color: #fff;
+  font-size: 14px;
+}
+.helcy-star-link small {
+  top: calc(100% + 33px);
+  color: #bef264;
+  font-size: 11px;
+}
+@media (max-width: 640px) {
+  .memory-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .memory-card {
+    min-height: 120px;
+  }
+}
+
+/* Helcy: retrato, espécime e evidência científica dentro do Cosmos Noir. */
+.helcy-research {
+  max-width: 1200px;
+  margin: auto;
+  padding: 120px 24px 64px;
+  color: #d3d9df;
+}
+.helcy-research h1,
+.helcy-research h2 {
+  font-family: "Space Grotesk", sans-serif;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.helcy-research h1 {
+  font-size: clamp(2.8rem, 6vw, 5.2rem);
+  margin-bottom: 24px;
+}
+.helcy-research h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  margin-bottom: 24px;
+}
+.helcy-research p {
+  line-height: 1.75;
+  margin-bottom: 20px;
+}
+.helcy-research .challenge-eyebrow {
+  color: #bef264;
+}
+.helcy-hero,
+.helcy-discovery,
+.helcy-microscopy,
+.helcy-background {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 48px;
+  align-items: center;
+  margin-bottom: 88px;
+}
+.helcy-hero figure,
+.helcy-background figure {
+  margin: 0;
+}
+.helcy-hero img,
+.helcy-background img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 16px;
+}
+.helcy-lead {
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  color: #fff;
+}
+.helcy-actions {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.helcy-research figcaption {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #a7b1bd;
+  margin-top: 14px;
+}
+.helcy-species {
+  color: #bef264;
+  font-size: 1.4rem;
+  overflow-wrap: anywhere;
+}
+.helcy-figure {
+  margin: 0;
+}
+.helcy-figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: #fff;
+}
+.helcy-method {
+  margin-bottom: 88px;
+}
+.helcy-process {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  list-style: decimal;
+  padding-left: 24px;
+}
+.helcy-process li {
+  padding: 14px 16px 0 8px;
+  border-top: 1px solid #344323;
+}
+.helcy-process strong {
+  color: #fff;
+  font-size: 1.1rem;
+}
+.helcy-process p {
+  margin-top: 12px;
+}
+.helcy-research details {
+  border-top: 1px solid #344323;
+  padding-top: 18px;
+}
+.helcy-research summary {
+  cursor: pointer;
+  color: #bef264;
+  min-height: 44px;
+}
+.helcy-research ul {
+  list-style: disc;
+  padding-left: 20px;
+  line-height: 1.8;
+}
+.helcy-sources {
+  margin-top: 72px;
+}
+.helcy-sources a {
+  color: var(--cosmos-blue);
+  text-decoration: underline;
+}
+.helcy-highlight-photo {
+  width: min(100%, 300px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 16px;
+  justify-self: center;
+}
+.memory-card svg {
+  display: block;
+  width: 34px;
+  height: 34px;
+  color: var(--cosmos-blue);
+  margin: auto auto 12px;
+}
+@media (max-width: 720px) {
+  .helcy-research {
+    padding: 110px 20px 48px;
+  }
+  .helcy-hero,
+  .helcy-discovery,
+  .helcy-microscopy,
+  .helcy-background {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-bottom: 64px;
+  }
+  .helcy-hero figure {
+    grid-row: 1;
+  }
+  .helcy-hero img {
+    max-height: 380px;
+    object-position: center 35%;
+  }
+  .helcy-process {
+    grid-template-columns: 1fr;
+  }
+}
+.taxonomy-evidence {
+  max-width: 420px;
+  margin: 24px auto;
+}
+.taxonomy-evidence img {
+  width: 100%;
+  height: auto;
+  background: white;
+  border-radius: 8px;
+}
+.taxonomy-evidence figcaption,
+.taxonomy-source {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #abb8c6;
+}
+.taxonomy-choices {
+  margin: 24px 0;
+}
+.taxonomy-choices legend {
+  color: white;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.taxonomy-choices label {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  min-height: 48px;
+  border: 1px solid #34415a;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+.taxonomy-choices label:has(input:checked) {
+  border-color: var(--cosmos-blue);
+  background: #071f32;
+}
+.taxonomy-choices input {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: var(--cosmos-blue);
+}
+.taxonomy-record {
+  padding: 20px;
+  border-left: 3px solid #84cc16;
+  background: #0b1610;
+  margin-block: 24px;
+}
+.helcy-star-link {
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+.helcy-star-link:hover {
+  background: #bef264;
+}
+.helcy-star-link:active {
+  background: #65a30d;
+}
+.universe-preview {
+  pointer-events: auto;
+}
+.universe-preview-close {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  cursor: pointer;
+}
+.universe-preview-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 6px;
+}
+.universe-acervo-link {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  z-index: 30;
+  color: #b9eaff;
+  font-size: 12px;
+  padding: 12px;
+  background: #06101bcc;
+  border-radius: 8px;
+}
+
+@media (max-width: 720px) {
+  .universe-instructions {
+    bottom: 78px;
+    width: calc(100% - 32px);
+    padding: 12px;
+    gap: 12px;
+    justify-content: center;
+  }
+  .universe-instructions span {
+    letter-spacing: 0;
+  }
+  .universe-instructions > div > div {
+    display: none;
+  }
+  .universe-acervo-link {
+    bottom: 24px;
+  }
+}
+.presentation-controller {position:fixed;bottom:16px;right:16px;z-index:80;background:#080D18;border:1px solid #00BFFF55;color:#eee;border-radius:12px;padding:12px;max-width:calc(100vw - 32px);font-size:13px;display:flex;gap:12px;align-items:center;}
+.presentation-controller.expanded {position:relative;inset:auto;margin:100px auto 32px;max-width:760px;display:block;padding:28px;}
+.presentation-controller h1 {font-size:28px;margin-bottom:18px;}
+.presentation-controller p {margin:16px 0;line-height:1.6;}
+.presentation-controller label {display:block;}
+.presentation-controller input {display:block;width:100%;background:#000;border:1px solid #64748b;padding:12px;margin:8px 0;}
+.presentation-controller button,.presentation-controller a {display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border:1px solid #00BFFF77;margin:4px;cursor:pointer;}
+.presentation-controller button:hover {background:#00BFFF22;}
+.presentation-buttons {display:flex;flex-wrap:wrap;}
+.presentation-controller.expanded.presentation-overlay {position:fixed;top:90px;bottom:16px;left:16px;right:16px;overflow:auto;margin:0 auto;}
+
+/* The visible position is the same target used by voice commands. */
+.voice-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.6rem;
+  min-height: 1.6rem;
+  padding: .1rem .3rem;
+  margin-right: .4rem;
+  border: 1px solid var(--cosmos-blue, #00bfff);
+  border-radius: .35rem;
+  color: var(--cosmos-blue, #00bfff);
+  font: 600 .8rem 'JetBrains Mono', monospace;
+  background: #07131c;
+}
+.memory-card { position: relative; }
+.memory-card > .voice-number { position: absolute; top: .5rem; left: .5rem; }
+.memory-card.revealed { padding-top: 2.5rem; }
+.voice-game-help { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--cosmos-blue); color: var(--cosmos-blue); }
+.voice-game-help summary { min-height: 44px; display: list-item; cursor: pointer; }
+.voice-game-help p { color: var(--foreground); margin: .75rem 0; line-height: 1.6; }
+.presentation-controller h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+
+/* Presenter controls retain the site's dark, scientific visual language. */
+.tour-launch { position:fixed;right:1rem;bottom:5rem;z-index:45;background:#10191d;color:#ccedf4;border:1px solid #23535f;border-radius:999px;padding:.65rem 1rem; }
+.tour-panel {position:fixed;right:1rem;bottom:5rem;z-index:45;width:min(420px,calc(100vw - 2rem));max-height:75vh;overflow:auto;background:#0b1419f5;color:#e5f4f8;border:1px solid #2a5963;border-radius:16px;padding:1rem;box-shadow:0 12px 40px #0008;}
+.tour-panel.tour-expanded {max-height:78vh;}
+.tour-panel h2 {font-size:1.25rem;margin:.7rem 0;}.tour-panel p,.tour-panel li {font-size:.9rem;line-height:1.5;}
+.tour-panel label {display:block;margin:.5rem 0;}.tour-panel input,.tour-panel select {display:block;width:100%;background:#14242a;color:#fff;padding:.5rem;border:1px solid #45616a;border-radius:6px;}
+.tour-panel button {background:#163640;color:#e2f7fb;border:1px solid #41717e;padding:.45rem .65rem;margin:.25rem;border-radius:6px;min-height:38px;}.tour-panel button:disabled{opacity:.45;}.tour-panel button:focus-visible{outline:2px solid #00d9ff;outline-offset:3px;}
+.tour-panel ol {padding-left:1.2rem;}.tour-panel ol>li {padding:.5rem 0;border-bottom:1px solid #314750;}.tour-controls{display:flex;flex-wrap:wrap;gap:.1rem;}
+.exhibition-mode main {font-size:1.15em;}.exhibition-mode [data-voice-option],.exhibition-mode [data-voice-card]{font-size:1.15em;outline:1px solid #80d9ef;}
+@media(max-width:640px){.tour-panel{bottom:6rem;max-height:60vh;}.tour-panel.tour-expanded{max-height:70vh;}}
+.tour-panel.tour-settings-page {position:relative;inset:auto;width:min(760px,calc(100vw - 2rem));max-height:none;margin:40px auto;box-shadow:none;}
+body:has(.tour-settings-page) .presentation-controller.expanded {margin-top:40px;}
+.exhibition-mode main p,.exhibition-mode .challenge-page p {line-height:1.65;}
+.exhibition-mode [data-voice-card] .card-number {font-weight:700;color:#e9fbff;}

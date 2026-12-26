@@ -4,8 +4,8 @@
 // evitar conflito com vertexColors built-in do Three.js
 // ============================================================
 
-import { useEffect, useRef } from 'react';
-import * as THREE from 'three';
+import { useEffect, useRef } from "react";
+import * as THREE from "three";
 
 interface StarFieldProps {
   className?: string;
@@ -13,7 +13,11 @@ interface StarFieldProps {
   interactive?: boolean;
 }
 
-export default function StarField({ className = '', starCount = 5000, interactive = true }: StarFieldProps) {
+export default function StarField({
+  className = "",
+  starCount = 5000,
+  interactive = true,
+}: StarFieldProps) {
   const mountRef = useRef<HTMLDivElement>(null);
   const mouseRef = useRef({ x: 0, y: 0 });
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
@@ -24,10 +28,24 @@ export default function StarField({ className = '', starCount = 5000, interactiv
     if (!mount) return;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(75, mount.clientWidth / mount.clientHeight, 0.1, 2000);
+    const camera = new THREE.PerspectiveCamera(
+      75,
+      mount.clientWidth / mount.clientHeight,
+      0.1,
+      2000,
+    );
     camera.position.z = 400;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch {
+      // A decorative canvas must not prevent access to educational content.
+      mount.style.background =
+        "radial-gradient(ellipse at center, #001a3a 0%, #000 70%)";
+      return;
+    }
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     renderer.setSize(mount.clientWidth, mount.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setClearColor(0x000000, 1);
@@ -45,29 +63,41 @@ export default function StarField({ className = '', starCount = 5000, interactiv
       const phi = Math.acos(2 * Math.random() - 1);
       const radius = Math.random() * 800 + 100;
 
-      positions[i * 3]     = radius * Math.sin(phi) * Math.cos(theta);
+      positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
       positions[i * 3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
       positions[i * 3 + 2] = radius * Math.cos(phi);
 
       const colorChoice = Math.random();
       if (colorChoice < 0.6) {
         // Branco
-        starColors[i * 3] = 1; starColors[i * 3 + 1] = 1; starColors[i * 3 + 2] = 1;
+        starColors[i * 3] = 1;
+        starColors[i * 3 + 1] = 1;
+        starColors[i * 3 + 2] = 1;
       } else if (colorChoice < 0.85) {
         // Azul claro
-        starColors[i * 3] = 0.6; starColors[i * 3 + 1] = 0.8; starColors[i * 3 + 2] = 1;
+        starColors[i * 3] = 0.6;
+        starColors[i * 3 + 1] = 0.8;
+        starColors[i * 3 + 2] = 1;
       } else {
         // Dourado
-        starColors[i * 3] = 1; starColors[i * 3 + 1] = 0.9; starColors[i * 3 + 2] = 0.5;
+        starColors[i * 3] = 1;
+        starColors[i * 3 + 1] = 0.9;
+        starColors[i * 3 + 2] = 0.5;
       }
 
       sizes[i] = Math.random() * 3 + 0.5;
     }
 
-    starsGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    starsGeometry.setAttribute(
+      "position",
+      new THREE.BufferAttribute(positions, 3),
+    );
     // CORREÇÃO: usar 'starColor' em vez de 'color' para evitar conflito com Three.js built-in
-    starsGeometry.setAttribute('starColor', new THREE.BufferAttribute(starColors, 3));
-    starsGeometry.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+    starsGeometry.setAttribute(
+      "starColor",
+      new THREE.BufferAttribute(starColors, 3),
+    );
+    starsGeometry.setAttribute("size", new THREE.BufferAttribute(sizes, 1));
 
     const starsMaterial = new THREE.ShaderMaterial({
       vertexShader: `
@@ -131,7 +161,7 @@ export default function StarField({ className = '', starCount = 5000, interactiv
     };
 
     if (interactive) {
-      window.addEventListener('mousemove', handleMouseMove);
+      window.addEventListener("mousemove", handleMouseMove);
     }
 
     const handleResize = () => {
@@ -140,7 +170,7 @@ export default function StarField({ className = '', starCount = 5000, interactiv
       camera.updateProjectionMatrix();
       renderer.setSize(mount.clientWidth, mount.clientHeight);
     };
-    window.addEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
 
     // ---- ANIMAÇÃO ----
     let time = 0;
@@ -152,8 +182,10 @@ export default function StarField({ className = '', starCount = 5000, interactiv
       stars.rotation.x = time * 0.05;
 
       if (interactive) {
-        camera.position.x += (mouseRef.current.x * 15 - camera.position.x) * 0.02;
-        camera.position.y += (-mouseRef.current.y * 10 - camera.position.y) * 0.02;
+        camera.position.x +=
+          (mouseRef.current.x * 15 - camera.position.x) * 0.02;
+        camera.position.y +=
+          (-mouseRef.current.y * 10 - camera.position.y) * 0.02;
       }
 
       nebula1.scale.setScalar(1 + Math.sin(time * 2) * 0.05);
@@ -161,12 +193,19 @@ export default function StarField({ className = '', starCount = 5000, interactiv
 
       renderer.render(scene, camera);
     };
-    animate();
+    const restartAnimation = () => {
+      cancelAnimationFrame(frameRef.current);
+      if (reducedMotion.matches) renderer.render(scene, camera);
+      else animate();
+    };
+    reducedMotion.addEventListener("change", restartAnimation);
+    restartAnimation();
 
     return () => {
       cancelAnimationFrame(frameRef.current);
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("resize", handleResize);
+      reducedMotion.removeEventListener("change", restartAnimation);
       starsGeometry.dispose();
       starsMaterial.dispose();
       nebulaGeo1.dispose();
@@ -183,9 +222,8 @@ export default function StarField({ className = '', starCount = 5000, interactiv
   return (
     <div
       ref={mountRef}
-      aria-hidden="true"
       className={`absolute inset-0 ${className}`}
-      style={{ background: '#000000' }}
+      style={{ background: "#000000" }}
     />
   );
 }
