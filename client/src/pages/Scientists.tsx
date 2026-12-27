@@ -315,6 +315,7 @@ export default function Scientists() {
 
               {/* Filter toggle */}
               <button
+                aria-expanded={showFilters}
                 onClick={() => setShowFilters(!showFilters)}
                 className="flex items-center gap-2 text-white/50 hover:text-white text-sm transition-colors"
               >
@@ -339,6 +340,7 @@ export default function Scientists() {
                   {fields.map(field => (
                     <button
                       key={field}
+                      aria-pressed={selectedField === field}
                       onClick={() => setSelectedField(field)}
                       className="px-3 py-1 rounded-full text-xs font-mono transition-all"
                       style={{
@@ -361,6 +363,7 @@ export default function Scientists() {
                   {centuries.map(century => (
                     <button
                       key={century}
+                      aria-pressed={selectedCentury === century}
                       onClick={() => setSelectedCentury(century)}
                       className="px-3 py-1 rounded-full text-xs font-mono transition-all"
                       style={{

@@ -444,19 +444,27 @@ export default function Timeline() {
         <div className="relative px-4 mb-8 bg-gradient-to-b from-black via-transparent to-black py-8">
           {/* Navigation buttons */}
           <button
+            aria-label="Voltar na linha do tempo"
             onClick={() => scroll("left")}
             className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors"
           >
             <ArrowLeft size={16} className="text-white/60" />
           </button>
           <button
+            aria-label="Avançar na linha do tempo"
             onClick={() => scroll("right")}
             className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors"
           >
             <ArrowRight size={16} className="text-white/60" />
           </button>
 
-          <div ref={scrollRef} className="overflow-x-auto ">
+          <div
+            ref={scrollRef}
+            className="overflow-x-auto"
+            role="region"
+            aria-label="Eventos em ordem de ano"
+            tabIndex={0}
+          >
             <div
               className="relative"
               style={{
