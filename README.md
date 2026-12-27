@@ -29,3 +29,5 @@ pnpm start
 ```
 
 O Vitest cobre os desafios, a navegação, a apresentação e os comandos de voz. O build gera a interface em `client/dist`. A prévia local do Vite serve a interface estática. A integração de apresentação depende da função da Vercel e de configuração própria. Os arquivos em `alexa/lambda` são necessários para a suíte de testes e ficam fora do deploy da Vercel.
+
+[Trello público](https://trello.com/b/pNMZH9go)
