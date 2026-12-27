@@ -83,7 +83,7 @@ function ScientistCard({
               className="w-full h-full object-cover"
               animate={{ scale: hovered ? 1.08 : 1 }}
               transition={{ duration: 0.5 }}
-              onError={(e) => {
+              onError={e => {
                 const target = e.target as HTMLImageElement;
                 target.style.display = "none";
                 const parent = target.parentElement;
@@ -148,9 +148,9 @@ function ScientistCard({
                   boxShadow: `0 0 6px ${scientist.glowColor}`,
                 }}
               />
-              <h3 className="font-display font-bold text-white text-lg">
+              <h2 className="font-display font-bold text-white text-lg">
                 {scientist.name}
-              </h3>
+              </h2>
             </div>
             <p className="text-white/40 text-xs font-mono mb-2">
               {scientist.birthYear
@@ -222,7 +222,7 @@ export default function Scientists() {
   }, []);
 
   const filtered = useMemo(() => {
-    return scientists.filter((s) => {
+    return scientists.filter(s => {
       const matchSearch =
         !search ||
         s.name.toLowerCase().includes(search.toLowerCase()) ||
@@ -249,163 +249,163 @@ export default function Scientists() {
   return (
     <div data-voice-page="/cientistas" className="min-h-screen bg-black">
       <Navbar />
-
-      {/* Header */}
-      <div className="relative pt-32 pb-16 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A1A] to-black" />
-        {/* Partículas */}
-        <div className="absolute inset-0 pointer-events-none">
-          {Array.from({ length: 30 }).map((_, i) => (
-            <div
-              key={i}
-              className="absolute rounded-full bg-white"
-              style={{
-                width: Math.random() * 2 + 1 + "px",
-                height: Math.random() * 2 + 1 + "px",
-                left: Math.random() * 100 + "%",
-                top: Math.random() * 100 + "%",
-                opacity: Math.random() * 0.3 + 0.05,
-              }}
-            />
-          ))}
-        </div>
-
-        <div className="relative max-w-7xl mx-auto px-4 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <span className="font-mono text-[#00BFFF] text-xs tracking-widest uppercase mb-4 block">
-              O Universo Completo
-            </span>
-            <h1
-              className="font-display font-bold text-white mb-4"
-              style={{ fontSize: "clamp(2.5rem, 6vw, 5rem)" }}
-            >
-              As Cientistas
-            </h1>
-            <p className="text-white/50 text-lg max-w-2xl mx-auto">
-              {scientists.length} estrelas no universo da ciência. Cada uma com
-              uma história que mudou o mundo.
-            </p>
-          </motion.div>
-        </div>
-      </div>
-
-      {/* Filters */}
-      <div className="sticky top-16 z-30 bg-black/90 backdrop-blur-xl border-b border-white/5 py-4">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
-            {/* Search */}
-            <div className="relative flex-1 max-w-sm">
-              <Search
-                size={14}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30"
-              />
-              <input
-                type="text"
-                placeholder="Buscar cientista..."
-                aria-label="Buscar cientista"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="w-full bg-white/5 border border-white/10 rounded-lg pl-9 pr-4 py-2 text-white text-sm placeholder-white/30 focus:outline-none focus:border-[#00BFFF]/50 transition-colors"
-              />
-            </div>
-
-            {/* Filter toggle */}
-            <button
-              onClick={() => setShowFilters(!showFilters)}
-              className="flex items-center gap-2 text-white/50 hover:text-white text-sm transition-colors"
-            >
-              <Filter size={14} />
-              Filtros
-            </button>
-
-            {/* Results count */}
-            <span className="text-white/30 text-xs font-mono ml-auto">
-              {filtered.length} de {scientists.length}
-            </span>
-          </div>
-
-          {/* Filter options */}
-          {showFilters && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              className="mt-4 flex flex-wrap gap-3"
-            >
-              <div className="flex flex-wrap gap-2">
-                {fields.map((field) => (
-                  <button
-                    key={field}
-                    onClick={() => setSelectedField(field)}
-                    className="px-3 py-1 rounded-full text-xs font-mono transition-all"
-                    style={{
-                      backgroundColor:
-                        selectedField === field
-                          ? (fieldColors[field] || "#00BFFF") + "20"
-                          : "rgba(255,255,255,0.05)",
-                      color:
-                        selectedField === field
-                          ? fieldColors[field] || "#00BFFF"
-                          : "rgba(255,255,255,0.4)",
-                      border: `1px solid ${selectedField === field ? (fieldColors[field] || "#00BFFF") + "40" : "rgba(255,255,255,0.1)"}`,
-                    }}
-                  >
-                    {field}
-                  </button>
-                ))}
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {centuries.map((century) => (
-                  <button
-                    key={century}
-                    onClick={() => setSelectedCentury(century)}
-                    className="px-3 py-1 rounded-full text-xs font-mono transition-all"
-                    style={{
-                      backgroundColor:
-                        selectedCentury === century
-                          ? "rgba(0,191,255,0.15)"
-                          : "rgba(255,255,255,0.05)",
-                      color:
-                        selectedCentury === century
-                          ? "#00BFFF"
-                          : "rgba(255,255,255,0.4)",
-                      border: `1px solid ${selectedCentury === century ? "rgba(0,191,255,0.3)" : "rgba(255,255,255,0.1)"}`,
-                    }}
-                  >
-                    {century}
-                  </button>
-                ))}
-              </div>
-            </motion.div>
-          )}
-        </div>
-      </div>
-
-      {/* Grid */}
-      <div className="max-w-7xl mx-auto px-4 py-12">
-        {filtered.length === 0 ? (
-          <div className="text-center py-20">
-            <Star size={40} className="text-white/20 mx-auto mb-4" />
-            <p className="text-white/40 font-mono">
-              Nenhuma cientista encontrada
-            </p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {filtered.map((scientist, i) => (
-              <ScientistCard
-                key={scientist.id}
-                scientist={scientist}
-                index={i}
+      <main>
+        {/* Header */}
+        <div className="relative pt-32 pb-16 overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A1A] to-black" />
+          {/* Partículas */}
+          <div className="absolute inset-0 pointer-events-none">
+            {Array.from({ length: 30 }).map((_, i) => (
+              <div
+                key={i}
+                className="absolute rounded-full bg-white"
+                style={{
+                  width: Math.random() * 2 + 1 + "px",
+                  height: Math.random() * 2 + 1 + "px",
+                  left: Math.random() * 100 + "%",
+                  top: Math.random() * 100 + "%",
+                  opacity: Math.random() * 0.3 + 0.05,
+                }}
               />
             ))}
           </div>
-        )}
-      </div>
 
+          <div className="relative max-w-7xl mx-auto px-4 text-center">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+            >
+              <span className="font-mono text-[#00BFFF] text-xs tracking-widest uppercase mb-4 block">
+                O Universo Completo
+              </span>
+              <h1
+                className="font-display font-bold text-white mb-4"
+                style={{ fontSize: "clamp(2.5rem, 6vw, 5rem)" }}
+              >
+                As Cientistas
+              </h1>
+              <p className="text-white/50 text-lg max-w-2xl mx-auto">
+                {scientists.length} estrelas no universo da ciência. Cada uma
+                com uma história que mudou o mundo.
+              </p>
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Filters */}
+        <div className="sticky top-16 z-30 bg-black/90 backdrop-blur-xl border-b border-white/5 py-4">
+          <div className="max-w-7xl mx-auto px-4">
+            <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+              {/* Search */}
+              <div className="relative flex-1 max-w-sm">
+                <Search
+                  size={14}
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-white/30"
+                />
+                <input
+                  type="text"
+                  placeholder="Buscar cientista..."
+                  aria-label="Buscar cientista"
+                  value={search}
+                  onChange={e => setSearch(e.target.value)}
+                  className="w-full bg-white/5 border border-white/10 rounded-lg pl-9 pr-4 py-2 text-white text-sm placeholder-white/30 focus:outline-none focus:border-[#00BFFF]/50 transition-colors"
+                />
+              </div>
+
+              {/* Filter toggle */}
+              <button
+                onClick={() => setShowFilters(!showFilters)}
+                className="flex items-center gap-2 text-white/50 hover:text-white text-sm transition-colors"
+              >
+                <Filter size={14} />
+                Filtros
+              </button>
+
+              {/* Results count */}
+              <span className="text-white/30 text-xs font-mono ml-auto">
+                {filtered.length} de {scientists.length}
+              </span>
+            </div>
+
+            {/* Filter options */}
+            {showFilters && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                className="mt-4 flex flex-wrap gap-3"
+              >
+                <div className="flex flex-wrap gap-2">
+                  {fields.map(field => (
+                    <button
+                      key={field}
+                      onClick={() => setSelectedField(field)}
+                      className="px-3 py-1 rounded-full text-xs font-mono transition-all"
+                      style={{
+                        backgroundColor:
+                          selectedField === field
+                            ? (fieldColors[field] || "#00BFFF") + "20"
+                            : "rgba(255,255,255,0.05)",
+                        color:
+                          selectedField === field
+                            ? fieldColors[field] || "#00BFFF"
+                            : "rgba(255,255,255,0.4)",
+                        border: `1px solid ${selectedField === field ? (fieldColors[field] || "#00BFFF") + "40" : "rgba(255,255,255,0.1)"}`,
+                      }}
+                    >
+                      {field}
+                    </button>
+                  ))}
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {centuries.map(century => (
+                    <button
+                      key={century}
+                      onClick={() => setSelectedCentury(century)}
+                      className="px-3 py-1 rounded-full text-xs font-mono transition-all"
+                      style={{
+                        backgroundColor:
+                          selectedCentury === century
+                            ? "rgba(0,191,255,0.15)"
+                            : "rgba(255,255,255,0.05)",
+                        color:
+                          selectedCentury === century
+                            ? "#00BFFF"
+                            : "rgba(255,255,255,0.4)",
+                        border: `1px solid ${selectedCentury === century ? "rgba(0,191,255,0.3)" : "rgba(255,255,255,0.1)"}`,
+                      }}
+                    >
+                      {century}
+                    </button>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </div>
+        </div>
+
+        {/* Grid */}
+        <div className="max-w-7xl mx-auto px-4 py-12">
+          {filtered.length === 0 ? (
+            <div className="text-center py-20">
+              <Star size={40} className="text-white/20 mx-auto mb-4" />
+              <p className="text-white/40 font-mono">
+                Nenhuma cientista encontrada
+              </p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              {filtered.map((scientist, i) => (
+                <ScientistCard
+                  key={scientist.id}
+                  scientist={scientist}
+                  index={i}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      </main>
       <Footer />
     </div>
   );

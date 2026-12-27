@@ -69,8 +69,13 @@ function HeroSection({ onEmbark }: { onEmbark: () => void }) {
           </span>
         </motion.div>
 
+        <h1 className="sr-only">Mulheres na Ciência</h1>
+
         {/* Linha 2 - enorme, branca, letra por letra */}
-        <div className="flex justify-center mb-2 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="flex justify-center mb-2 overflow-hidden"
+        >
           {titleWords.map((char, i) => (
             <motion.span
               key={i}
@@ -90,7 +95,10 @@ function HeroSection({ onEmbark }: { onEmbark: () => void }) {
         </div>
 
         {/* Linha 3 - gradiente azul-roxo */}
-        <div className="flex justify-center mb-8 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="flex justify-center mb-8 overflow-hidden"
+        >
           {subtitle2Words.map((char, i) => (
             <motion.span
               key={i}
@@ -169,7 +177,7 @@ function QuoteSection() {
 
   const words =
     "O universo foi construído por mentes que não tinham permissão de existir.".split(
-      " ",
+      " "
     );
 
   return (
@@ -294,7 +302,7 @@ function MarieCurieSection() {
               </div>
 
               {/* Frascos decorativos */}
-              {[0, 1, 2].map((i) => (
+              {[0, 1, 2].map(i => (
                 <motion.div
                   key={i}
                   className="absolute radioactive"
@@ -370,7 +378,7 @@ function MarieCurieSection() {
                   value: "2",
                   color: "#A855F7",
                 },
-              ].map((stat) => (
+              ].map(stat => (
                 <div key={stat.label} className="text-center">
                   <div
                     className="font-display font-bold text-2xl"
@@ -407,7 +415,7 @@ function ScientistsCarousel() {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % featured.length);
+      setActiveIndex(prev => (prev + 1) % featured.length);
     }, 3000);
     return () => clearInterval(interval);
   }, [featured.length]);
@@ -468,7 +476,7 @@ function ScientistsCarousel() {
                       src={getScientistImage(scientist)}
                       alt={scientist.name}
                       className="absolute inset-0 w-full h-full object-cover z-10"
-                      onError={(e) => {
+                      onError={e => {
                         e.currentTarget.style.display = "none"; // Se der erro, a imagem some e revela a letra
                       }}
                     />
@@ -674,13 +682,15 @@ export default function Home() {
       </AnimatePresence>
 
       <Navbar />
-      <HeroSection onEmbark={handleEmbark} />
-      <QuoteSection />
-      <MarieCurieSection />
-      <ScientistsCarousel />
-      <HelcyHighlight />
-      <NumbersSection />
-      <CTASection />
+      <main>
+        <HeroSection onEmbark={handleEmbark} />
+        <QuoteSection />
+        <MarieCurieSection />
+        <ScientistsCarousel />
+        <HelcyHighlight />
+        <NumbersSection />
+        <CTASection />
+      </main>
     </div>
   );
 }
