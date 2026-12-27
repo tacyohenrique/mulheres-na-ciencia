@@ -149,7 +149,7 @@ function HeroSection({ onEmbark }: { onEmbark: () => void }) {
         className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2"
       >
         <span className="text-white/30 text-xs font-mono tracking-widest uppercase">
-          scroll
+          role a tela
         </span>
         <motion.div
           animate={{ y: [0, 8, 0] }}
@@ -287,7 +287,7 @@ function MarieCurieSection() {
               <div className="relative z-10 rounded-2xl overflow-hidden border border-[#00BFFF]/20">
                 <img
                   src={getScientistImage(scientists[0])}
-                  alt="Laboratório de Marie Curie"
+                  alt="Retrato de Marie Curie"
                   className="w-full h-80 object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />

@@ -127,7 +127,7 @@ function ScientistHero({
               }}
             >
               <span className="text-xs font-mono text-white/90">
-                👑 2× Nobel — Única na História
+                👑 2× Nobel, em duas ciências diferentes
               </span>
             </motion.div>
           )}

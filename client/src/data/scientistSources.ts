@@ -35,7 +35,7 @@ export const scientistSources: Record<
   "marie-curie": [
     {
       url: "https://www.nobelprize.org/prizes/chemistry/1911/marie-curie/biographical/",
-      label: "Nobel Prize · biografia de Marie Curie",
+      label: "Prêmio Nobel · biografia de Marie Curie",
     },
   ],
   "ada-lovelace": [
@@ -71,19 +71,19 @@ export const scientistSources: Record<
   "dorothy-hodgkin": [
     {
       url: "https://www.nobelprize.org/laureate/230",
-      label: "Nobel Prize · Dorothy Hodgkin",
+      label: "Prêmio Nobel · Dorothy Hodgkin",
     },
   ],
   "barbara-mcclintock": [
     {
       url: "https://www.nobelprize.org/uploads/2018/06/mcclintock-lecture.pdf",
-      label: "Nobel Prize · palestra de Barbara McClintock",
+      label: "Prêmio Nobel · palestra de Barbara McClintock",
     },
   ],
   "tu-youyou": [
     {
       url: "https://www.nobelprize.org/prizes/medicine/2015/tu/biographical/",
-      label: "Nobel Prize · relato de Tu Youyou",
+      label: "Prêmio Nobel · relato de Tu Youyou",
     },
   ],
   "mae-jemison": [
