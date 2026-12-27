@@ -4,7 +4,7 @@ import { fieldColors, scientists } from "@/data/scientists";
 
 // Conta de contraste da WCAG 2: 4,5 é o mínimo para texto pequeno.
 function brilho(cor: string) {
-  const [r, g, b] = [1, 3, 5].map((i) => {
+  const [r, g, b] = [1, 3, 5].map(i => {
     const v = parseInt(cor.slice(i, i + 2), 16) / 255;
     return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
   });
@@ -16,14 +16,14 @@ const contraste = (texto: string, fundo: string) => {
 };
 
 describe("leitura nas páginas", () => {
-  it.each(scientists.map((s) => [s.name, s.glowColor]))(
+  it.each(scientists.map(s => [s.name, s.glowColor]))(
     "a cor de %s aparece bem como texto",
-    (_, cor) => expect(contraste(cor, "#0F0F1F")).toBeGreaterThanOrEqual(4.5),
+    (_, cor) => expect(contraste(cor, "#0F0F1F")).toBeGreaterThanOrEqual(4.5)
   );
 
   it.each(Object.entries(fieldColors))(
     "a cor da área %s aparece bem como texto",
-    (_, cor) => expect(contraste(cor, "#080D18")).toBeGreaterThanOrEqual(4.5),
+    (_, cor) => expect(contraste(cor, "#080D18")).toBeGreaterThanOrEqual(4.5)
   );
 
   it("deixa ampliar a tela no celular", () => {
