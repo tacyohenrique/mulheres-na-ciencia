@@ -23,14 +23,31 @@ export const portraits: Record<string, Portrait> = {
   "ada-lovelace": {
     description:
       "Pintura de Ada Lovelace de vestido escuro com rendas, flores no cabelo e um leque na mão.",
+    credit: {
+      author: "Alfred Edward Chalon, aquarela de cerca de 1840",
+      license: "domínio público",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Ada_Lovelace_portrait.jpg",
+    },
   },
   "katherine-johnson": {
     description:
       "Katherine Johnson sorrindo, de óculos, sentada em um escritório da NASA.",
+    credit: {
+      author: "NASA, 1966 (restauração de Adam Cuerden)",
+      license: "domínio público",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Katherine_Johnson_at_NASA,_in_1966.jpg",
+    },
   },
   "emmy-noether": {
     description:
       "Emmy Noether jovem, de cabelo preso, blusa clara listrada e laço escuro no pescoço.",
+    credit: {
+      author: "autoria desconhecida, antes de 1910",
+      license: "domínio público",
+      source: "https://commons.wikimedia.org/wiki/File:Noether.jpg",
+    },
   },
   "lise-meitner": {
     description:
@@ -79,6 +96,12 @@ export const portraits: Record<string, Portrait> = {
   "mae-jemison": {
     description:
       "Mae Jemison sorrindo, de macacão da NASA, com a bandeira dos Estados Unidos e um modelo de ônibus espacial.",
+    credit: {
+      author: "NASA, 1987 (versão em preto e branco)",
+      license: "domínio público",
+      source:
+        "https://commons.wikimedia.org/wiki/File:Mae_Jemison_-_Official_portrait_of_1987_astronaut_candidate.jpg",
+    },
   },
   "cecilia-payne": {
     description:
