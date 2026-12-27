@@ -156,7 +156,7 @@ function HeroSection({ onEmbark }: { onEmbark: () => void }) {
         transition={{ delay: 0.5 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2"
       >
-        <span className="text-white/30 text-xs font-mono tracking-widest uppercase">
+        <span className="text-white/60 text-xs font-mono tracking-widest uppercase">
           role a tela
         </span>
         <motion.div
@@ -386,7 +386,7 @@ function MarieCurieSection() {
                   >
                     {stat.value}
                   </div>
-                  <div className="text-white/40 text-xs mt-1">{stat.label}</div>
+                  <div className="text-white/60 text-xs mt-1">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -599,7 +599,7 @@ function NumbersSection() {
               >
                 {stat.label}
               </div>
-              <p className="text-white/40 text-xs leading-relaxed">
+              <p className="text-white/60 text-xs leading-relaxed">
                 {stat.description}
               </p>
             </motion.div>

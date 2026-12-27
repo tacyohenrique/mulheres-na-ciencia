@@ -735,7 +735,7 @@ export const scientists: Scientist[] = [
       "Suas medições ajudam a investigar a composição do universo. Comparar previsão e observação é parte central do trabalho científico.",
     funFact:
       "Uma curva de rotação compara velocidades em diferentes distâncias do centro de uma galáxia.",
-    glowColor: "#6366F1",
+    glowColor: "#818CF8",
     starSize: 4,
     secretFact:
       "Kent Ford desenvolveu instrumentos utilizados nas medições realizadas com Rubin.",
@@ -922,7 +922,7 @@ export const scientists: Scientist[] = [
  * Buscar cientista pelo slug
  */
 export function getScientistBySlug(slug: string): Scientist | undefined {
-  return scientists.find((s) => s.slug === slug);
+  return scientists.find(s => s.slug === slug);
 }
 
 /**

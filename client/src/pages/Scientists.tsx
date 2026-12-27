@@ -152,7 +152,7 @@ function ScientistCard({
                 {scientist.name}
               </h2>
             </div>
-            <p className="text-white/40 text-xs font-mono mb-2">
+            <p className="text-white/60 text-xs font-mono mb-2">
               {scientist.birthYear
                 ? `${scientist.birthYear} — ${scientist.deathYear || "presente"}`
                 : "Ciência da comunidade"}{" "}
@@ -171,13 +171,13 @@ function ScientistCard({
               transition={{ duration: 0.3 }}
               className="overflow-hidden"
             >
-              <p className="text-white/40 text-xs leading-relaxed mb-3 border-t border-white/5 pt-3">
+              <p className="text-white/60 text-xs leading-relaxed mb-3 border-t border-white/5 pt-3">
                 {scientist.mainDiscovery}
               </p>
             </motion.div>
 
             <div className="flex items-center justify-between">
-              <span className="text-white/30 text-xs font-mono">
+              <span className="text-white/60 text-xs font-mono">
                 {scientist.awards.length
                   ? `${scientist.awards.length} reconhecimento${scientist.awards.length === 1 ? "" : "s"}`
                   : "Conheça sua contribuição"}
@@ -309,7 +309,7 @@ export default function Scientists() {
                   aria-label="Buscar cientista"
                   value={search}
                   onChange={e => setSearch(e.target.value)}
-                  className="w-full bg-white/5 border border-white/10 rounded-lg pl-9 pr-4 py-2 text-white text-sm placeholder-white/30 focus:outline-none focus:border-[#00BFFF]/50 transition-colors"
+                  className="w-full bg-white/5 border border-white/10 rounded-lg pl-9 pr-4 py-2 text-white text-sm placeholder-white/60 focus:outline-none focus:border-[#00BFFF]/50 transition-colors"
                 />
               </div>
 
@@ -324,7 +324,7 @@ export default function Scientists() {
               </button>
 
               {/* Results count */}
-              <span className="text-white/30 text-xs font-mono ml-auto">
+              <span className="text-white/60 text-xs font-mono ml-auto">
                 {filtered.length} de {scientists.length}
               </span>
             </div>
@@ -351,7 +351,7 @@ export default function Scientists() {
                         color:
                           selectedField === field
                             ? fieldColors[field] || "#00BFFF"
-                            : "rgba(255,255,255,0.4)",
+                            : "rgba(255,255,255,0.6)",
                         border: `1px solid ${selectedField === field ? (fieldColors[field] || "#00BFFF") + "40" : "rgba(255,255,255,0.1)"}`,
                       }}
                     >
@@ -374,7 +374,7 @@ export default function Scientists() {
                         color:
                           selectedCentury === century
                             ? "#00BFFF"
-                            : "rgba(255,255,255,0.4)",
+                            : "rgba(255,255,255,0.6)",
                         border: `1px solid ${selectedCentury === century ? "rgba(0,191,255,0.3)" : "rgba(255,255,255,0.1)"}`,
                       }}
                     >
@@ -392,7 +392,7 @@ export default function Scientists() {
           {filtered.length === 0 ? (
             <div className="text-center py-20">
               <Star size={40} className="text-white/20 mx-auto mb-4" />
-              <p className="text-white/40 font-mono">
+              <p className="text-white/60 font-mono">
                 Nenhuma cientista encontrada
               </p>
             </div>

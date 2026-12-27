@@ -263,7 +263,7 @@ function TimelineCard({
         )}
         {event.scientist && (
           <div className="mt-1">
-            <span className="text-white/30 text-xs">{event.scientist}</span>
+            <span className="text-white/60 text-xs">{event.scientist}</span>
           </div>
         )}
       </div>

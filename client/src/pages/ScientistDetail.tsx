@@ -231,7 +231,7 @@ function BioSection({
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <span className="font-mono text-xs tracking-widest uppercase mb-4 block text-white/40">
+            <span className="font-mono text-xs tracking-widest uppercase mb-4 block text-white/60">
               Marcos da Vida
             </span>
             <div className="relative">
@@ -563,7 +563,7 @@ function LegacySection({
                         {award.year}
                       </p>
                       {award.description && (
-                        <p className="text-white/40 text-xs">
+                        <p className="text-white/60 text-xs">
                           {award.description}
                         </p>
                       )}
@@ -651,10 +651,10 @@ function SecretSection({
                 <h2 className="font-display font-bold text-white text-xl mb-2">
                   Segredo Bloqueado
                 </h2>
-                <p className="text-white/40 text-sm">
+                <p className="text-white/60 text-sm">
                   Clique para desbloquear o segredo de {scientist.name}
                 </p>
-                <div className="mt-4 flex items-center justify-center gap-2 text-white/30 text-xs font-mono">
+                <div className="mt-4 flex items-center justify-center gap-2 text-white/60 text-xs font-mono">
                   <Lock size={12} />
                   Curiosidade secreta disponível
                 </div>
@@ -693,7 +693,7 @@ function SecretSection({
                   {scientist.funFact}
                 </p>
                 <div className="border-t border-white/10 pt-6">
-                  <p className="font-mono text-xs uppercase tracking-widest text-white/30 mb-3">
+                  <p className="font-mono text-xs uppercase tracking-widest text-white/60 mb-3">
                     Fato Secreto
                   </p>
                   <p className="text-white/60 leading-relaxed italic">
@@ -935,7 +935,7 @@ export default function ScientistDetail() {
                         <p className="text-white font-semibold text-sm">
                           {s.name}
                         </p>
-                        <p className="text-white/40 text-xs">
+                        <p className="text-white/60 text-xs">
                           {s.fieldCategory}
                         </p>
                       </div>

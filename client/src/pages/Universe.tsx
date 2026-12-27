@@ -570,7 +570,7 @@ export default function Universe() {
               ))}
             </div>
             <div className="mt-6 pt-4 border-t border-white/5">
-              <p className="text-white/40 text-[10px] leading-relaxed">
+              <p className="text-white/60 text-[10px] leading-relaxed">
                 Cores e tamanhos ajudam a distinguir as esferas neste mapa. Não
                 representam uma medida científica de importância.
               </p>
@@ -649,7 +649,7 @@ export default function Universe() {
               </div>
 
               <div className="mt-3 flex items-center justify-between">
-                <span className="text-white/30 text-[9px] uppercase tracking-tighter">
+                <span className="text-white/60 text-[9px] uppercase tracking-tighter">
                   {hoveredStar.pinned
                     ? "Toque novamente na esfera para abrir"
                     : "Clique na esfera para explorar"}
@@ -675,19 +675,19 @@ export default function Universe() {
       {/* Instructions Overlay */}
       <div className="universe-instructions absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-8 px-8 py-3 bg-black/40 backdrop-blur-md border border-white/5 rounded-full pointer-events-none">
         <div className="flex items-center gap-2">
-          <div className="w-5 h-5 rounded border border-white/20 flex items-center justify-center text-[10px] text-white/40 font-mono">
+          <div className="w-5 h-5 rounded border border-white/20 flex items-center justify-center text-[10px] text-white/60 font-mono">
             L
           </div>
-          <span className="text-[10px] text-white/40 uppercase tracking-widest">
+          <span className="text-[10px] text-white/60 uppercase tracking-widest">
             Arraste para girar
           </span>
         </div>
         <div className="w-px h-3 bg-white/10" />
         <div className="flex items-center gap-2">
-          <div className="w-5 h-5 rounded border border-white/20 flex items-center justify-center text-[10px] text-white/40 font-mono">
+          <div className="w-5 h-5 rounded border border-white/20 flex items-center justify-center text-[10px] text-white/60 font-mono">
             W
           </div>
-          <span className="text-[10px] text-white/40 uppercase tracking-widest">
+          <span className="text-[10px] text-white/60 uppercase tracking-widest">
             Zoom: roda do mouse ou pinça
           </span>
         </div>
