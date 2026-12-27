@@ -25,6 +25,7 @@ import {
 import { scientistSources } from "@/data/scientistSources";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { portraits } from "@/data/portraits";
 import NightLaboratory from "@/components/marie-curie/NightLaboratory";
 import GlowingFrascos from "@/components/marie-curie/GlowingFrascos";
 
@@ -36,12 +37,15 @@ function ScientistHero({
 }) {
   if (!scientist) return null;
   const isMarie = scientist.slug === "marie-curie";
+  const portrait = portraits[scientist.slug];
 
   return (
     <section className="relative h-screen flex items-end overflow-hidden">
       {/* Background */}
       <div
         className="absolute inset-0 bg-cover bg-center"
+        role="img"
+        aria-label={portrait?.description ?? `Retrato de ${scientist.name}`}
         style={{ backgroundImage: `url(${getScientistImage(scientist)})` }}
       />
       <div
@@ -172,6 +176,25 @@ function ScientistHero({
         >
           "{scientist.tagline}"
         </motion.p>
+
+        {/* Crédito da foto */}
+        <p className="mt-6 text-xs text-white/60">
+          {portrait?.credit ? (
+            <>
+              Foto: {portrait.credit.author} ·{" "}
+              <a
+                href={portrait.credit.source}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-white"
+              >
+                {portrait.credit.license}
+              </a>
+            </>
+          ) : (
+            "Autoria da foto ainda em conferência."
+          )}
+        </p>
       </div>
     </section>
   );
