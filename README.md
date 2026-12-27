@@ -1,5 +1,7 @@
 # Mulheres na Ciência
 
+**Português** · [English](README.en.md)
+
 Explore 16 perfis de cientistas pelo mapa estelar, pela lista de biografias e pela linha do tempo. A esfera central apresenta a professora Helcy Galindo e sua pesquisa sobre esponjas marinhas no litoral de Pernambuco.
 
 [Site publicado](https://mulheres-na-ciencia-rho.vercel.app/)
