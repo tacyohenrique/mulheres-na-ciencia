@@ -69,8 +69,13 @@ function HeroSection({ onEmbark }: { onEmbark: () => void }) {
           </span>
         </motion.div>
 
+        <h1 className="sr-only">Mulheres na Ciência</h1>
+
         {/* Linha 2 - enorme, branca, letra por letra */}
-        <div className="flex justify-center mb-2 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="flex justify-center mb-2 overflow-hidden"
+        >
           {titleWords.map((char, i) => (
             <motion.span
               key={i}
@@ -90,7 +95,10 @@ function HeroSection({ onEmbark }: { onEmbark: () => void }) {
         </div>
 
         {/* Linha 3 - gradiente azul-roxo */}
-        <div className="flex justify-center mb-8 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="flex justify-center mb-8 overflow-hidden"
+        >
           {subtitle2Words.map((char, i) => (
             <motion.span
               key={i}
@@ -148,8 +156,8 @@ function HeroSection({ onEmbark }: { onEmbark: () => void }) {
         transition={{ delay: 0.5 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2"
       >
-        <span className="text-white/30 text-xs font-mono tracking-widest uppercase">
-          scroll
+        <span className="text-white/60 text-xs font-mono tracking-widest uppercase">
+          role a tela
         </span>
         <motion.div
           animate={{ y: [0, 8, 0] }}
@@ -382,7 +390,7 @@ function MarieCurieSection() {
                   >
                     {stat.value}
                   </div>
-                  <div className="text-white/40 text-xs mt-1">{stat.label}</div>
+                  <div className="text-white/60 text-xs mt-1">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -595,7 +603,7 @@ function NumbersSection() {
               >
                 {stat.label}
               </div>
-              <p className="text-white/40 text-xs leading-relaxed">
+              <p className="text-white/60 text-xs leading-relaxed">
                 {stat.description}
               </p>
             </motion.div>
@@ -678,13 +686,15 @@ export default function Home() {
       </AnimatePresence>
 
       <Navbar />
-      <HeroSection onEmbark={handleEmbark} />
-      <QuoteSection />
-      <MarieCurieSection />
-      <ScientistsCarousel />
-      <HelcyHighlight />
-      <NumbersSection />
-      <CTASection />
+      <main>
+        <HeroSection onEmbark={handleEmbark} />
+        <QuoteSection />
+        <MarieCurieSection />
+        <ScientistsCarousel />
+        <HelcyHighlight />
+        <NumbersSection />
+        <CTASection />
+      </main>
     </div>
   );
 }

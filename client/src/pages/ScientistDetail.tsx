@@ -25,6 +25,7 @@ import {
 import { scientistSources } from "@/data/scientistSources";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { portraits } from "@/data/portraits";
 import NightLaboratory from "@/components/marie-curie/NightLaboratory";
 import GlowingFrascos from "@/components/marie-curie/GlowingFrascos";
 
@@ -36,12 +37,15 @@ function ScientistHero({
 }) {
   if (!scientist) return null;
   const isMarie = scientist.slug === "marie-curie";
+  const portrait = portraits[scientist.slug];
 
   return (
     <section className="relative h-screen flex items-end overflow-hidden">
       {/* Background */}
       <div
         className="absolute inset-0 bg-cover bg-center"
+        role="img"
+        aria-label={portrait?.description ?? `Retrato de ${scientist.name}`}
         style={{ backgroundImage: `url(${getScientistImage(scientist)})` }}
       />
       <div
@@ -127,7 +131,7 @@ function ScientistHero({
               }}
             >
               <span className="text-xs font-mono text-white/90">
-                👑 2× Nobel — Única na História
+                👑 2× Nobel, em duas ciências diferentes
               </span>
             </motion.div>
           )}
@@ -172,6 +176,25 @@ function ScientistHero({
         >
           "{scientist.tagline}"
         </motion.p>
+
+        {/* Crédito da foto */}
+        <p className="mt-6 text-xs text-white/60">
+          {portrait?.credit ? (
+            <>
+              Foto: {portrait.credit.author} ·{" "}
+              <a
+                href={portrait.credit.source}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-white"
+              >
+                {portrait.credit.license}
+              </a>
+            </>
+          ) : (
+            "Autoria da foto ainda em conferência."
+          )}
+        </p>
       </div>
     </section>
   );
@@ -231,7 +254,7 @@ function BioSection({
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <span className="font-mono text-xs tracking-widest uppercase mb-4 block text-white/40">
+            <span className="font-mono text-xs tracking-widest uppercase mb-4 block text-white/60">
               Marcos da Vida
             </span>
             <div className="relative">
@@ -517,9 +540,9 @@ function LegacySection({
             }}
           >
             <div className="text-4xl mb-3">👑</div>
-            <h3 className="font-display font-bold text-[#F59E0B] text-2xl mb-2">
+            <h2 className="font-display font-bold text-[#F59E0B] text-2xl mb-2">
               Duas áreas, dois Nobels
-            </h3>
+            </h2>
             <p className="text-white/60 max-w-2xl mx-auto">
               Seu Nobel de Física de 1903 reconheceu pesquisas sobre radiação; o
               de Química de 1911, seu trabalho com polônio e rádio. Sua
@@ -534,9 +557,9 @@ function LegacySection({
             initial={{ opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
           >
-            <h3 className="font-display font-bold text-white text-xl mb-6">
+            <h2 className="font-display font-bold text-white text-xl mb-6">
               Prêmios e Reconhecimentos
-            </h3>
+            </h2>
             <div className="flex flex-col gap-4">
               {scientist.awards.map((award, i) => (
                 <motion.div
@@ -563,7 +586,7 @@ function LegacySection({
                         {award.year}
                       </p>
                       {award.description && (
-                        <p className="text-white/40 text-xs">
+                        <p className="text-white/60 text-xs">
                           {award.description}
                         </p>
                       )}
@@ -580,9 +603,9 @@ function LegacySection({
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.2 }}
           >
-            <h3 className="font-display font-bold text-white text-xl mb-6">
+            <h2 className="font-display font-bold text-white text-xl mb-6">
               O Mundo Hoje Graças a Ela
-            </h3>
+            </h2>
             <div
               className="p-6 rounded-2xl h-full"
               style={{
@@ -648,13 +671,13 @@ function SecretSection({
                 >
                   🔒
                 </motion.div>
-                <h3 className="font-display font-bold text-white text-xl mb-2">
+                <h2 className="font-display font-bold text-white text-xl mb-2">
                   Segredo Bloqueado
-                </h3>
-                <p className="text-white/40 text-sm">
+                </h2>
+                <p className="text-white/60 text-sm">
                   Clique para desbloquear o segredo de {scientist.name}
                 </p>
-                <div className="mt-4 flex items-center justify-center gap-2 text-white/30 text-xs font-mono">
+                <div className="mt-4 flex items-center justify-center gap-2 text-white/60 text-xs font-mono">
                   <Lock size={12} />
                   Curiosidade secreta disponível
                 </div>
@@ -686,14 +709,14 @@ function SecretSection({
                     Segredo Desbloqueado
                   </span>
                 </div>
-                <h3 className="font-display font-bold text-white text-xl mb-4">
+                <h2 className="font-display font-bold text-white text-xl mb-4">
                   Curiosidade
-                </h3>
+                </h2>
                 <p className="text-white/70 leading-relaxed mb-6">
                   {scientist.funFact}
                 </p>
                 <div className="border-t border-white/10 pt-6">
-                  <p className="font-mono text-xs uppercase tracking-widest text-white/30 mb-3">
+                  <p className="font-mono text-xs uppercase tracking-widest text-white/60 mb-3">
                     Fato Secreto
                   </p>
                   <p className="text-white/60 leading-relaxed italic">
@@ -902,74 +925,81 @@ export default function ScientistDetail() {
       {isMarie && labDone && <GlowingFrascos />}
 
       <Navbar />
-      <ScientistHero scientist={scientist} />
-      <BioSection scientist={scientist} />
-      <DiscoverySection scientist={scientist} />
-      <GenderBarriersSection scientist={scientist} />
-      <LegacySection scientist={scientist} />
-      <SecretSection scientist={scientist} />
+      <main>
+        <ScientistHero scientist={scientist} />
+        <BioSection scientist={scientist} />
+        <DiscoverySection scientist={scientist} />
+        <GenderBarriersSection scientist={scientist} />
+        <LegacySection scientist={scientist} />
+        <SecretSection scientist={scientist} />
 
-      {/* Related scientists */}
-      <section className="py-16 bg-[#0A0A1A]">
-        <div className="max-w-6xl mx-auto px-4">
-          <h3 className="font-display font-bold text-white text-xl mb-8">
-            Outras Pioneiras
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {/* Show 3 other scientists */}
-            {scientists
-              .slice(scientists.indexOf(scientist) + 1)
-              .concat(scientists.slice(0, scientists.indexOf(scientist)))
-              .slice(0, 3)
-              .map((s, i) => (
-                <a key={s.slug} href={`/cientistas/${s.slug}`}>
-                  <div className="cosmos-card rounded-xl p-4 flex items-center gap-3 hover:border-white/20 transition-all">
-                    <div
-                      className="w-3 h-3 rounded-full flex-shrink-0 animate-star-pulse"
-                      style={{
-                        backgroundColor: s.glowColor,
-                        boxShadow: `0 0 8px ${s.glowColor}`,
-                      }}
-                    />
-                    <div>
-                      <p className="text-white font-semibold text-sm">
-                        {s.name}
-                      </p>
-                      <p className="text-white/40 text-xs">{s.fieldCategory}</p>
+        {/* Related scientists */}
+        <section className="py-16 bg-[#0A0A1A]">
+          <div className="max-w-6xl mx-auto px-4">
+            <h2 className="font-display font-bold text-white text-xl mb-8">
+              Outras Pioneiras
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {/* Show 3 other scientists */}
+              {scientists
+                .slice(scientists.indexOf(scientist) + 1)
+                .concat(scientists.slice(0, scientists.indexOf(scientist)))
+                .slice(0, 3)
+                .map(s => (
+                  <a key={s.slug} href={`/cientistas/${s.slug}`}>
+                    <div className="cosmos-card rounded-xl p-4 flex items-center gap-3 hover:border-white/20 transition-all">
+                      <div
+                        className="w-3 h-3 rounded-full flex-shrink-0 animate-star-pulse"
+                        style={{
+                          backgroundColor: s.glowColor,
+                          boxShadow: `0 0 8px ${s.glowColor}`,
+                        }}
+                      />
+                      <div>
+                        <p className="text-white font-semibold text-sm">
+                          {s.name}
+                        </p>
+                        <p className="text-white/60 text-xs">
+                          {s.fieldCategory}
+                        </p>
+                      </div>
+                      <ChevronRight
+                        size={14}
+                        className="text-white/20 ml-auto"
+                      />
                     </div>
-                    <ChevronRight size={14} className="text-white/20 ml-auto" />
-                  </div>
-                </a>
-              ))}
+                  </a>
+                ))}
+            </div>
           </div>
-        </div>
-      </section>
-
-      {scientistSources[scientist.slug] && (
-        <section
-          className="max-w-6xl mx-auto px-4 py-12"
-          data-voice-section="fontes"
-          aria-label="Fontes consultadas"
-        >
-          <h2 className="font-display text-2xl text-white mb-4">
-            Fontes para continuar a pesquisa
-          </h2>
-          <ul className="clue-list">
-            {scientistSources[scientist.slug].map(source => (
-              <li key={source.url}>
-                <a
-                  className="challenge-link"
-                  href={source.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {source.label} ↗
-                </a>
-              </li>
-            ))}
-          </ul>
         </section>
-      )}
+
+        {scientistSources[scientist.slug] && (
+          <section
+            className="max-w-6xl mx-auto px-4 py-12"
+            data-voice-section="fontes"
+            aria-label="Fontes consultadas"
+          >
+            <h2 className="font-display text-2xl text-white mb-4">
+              Fontes para continuar a pesquisa
+            </h2>
+            <ul className="clue-list">
+              {scientistSources[scientist.slug].map(source => (
+                <li key={source.url}>
+                  <a
+                    className="challenge-link"
+                    href={source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {source.label} ↗
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </main>
       <Footer />
     </div>
   );

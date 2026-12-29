@@ -34,14 +34,14 @@ export default function NightLaboratory() {
         <p className="text-cyan-400 text-sm font-mono tracking-widest mb-2">
           Entrando no laboratório de
         </p>
-        <h1 className="text-4xl font-bold text-white mb-2">Marie Curie</h1>
+        <p className="text-4xl font-bold text-white mb-2">Marie Curie</p>
         <p className="text-cyan-300 text-xs font-mono">
           Paris, 1898 · Laboratório Noturno
         </p>
       </motion.div>
 
       {/* Frascos brilhando */}
-      {frascos.map((frasco) => (
+      {frascos.map(frasco => (
         <motion.div
           key={frasco.id}
           initial={{ opacity: 0, scale: 0 }}
