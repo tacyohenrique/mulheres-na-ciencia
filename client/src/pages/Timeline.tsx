@@ -227,55 +227,51 @@ function TimelineCard({
   event: TimelineEvent;
   side: "top" | "bottom";
 }) {
-  const [hovered, setHovered] = useState(false);
+  const [aberto, definirAberto] = useState(false);
   const isAchievement = event.type === "achievement";
   const color = isAchievement ? event.color || "#00BFFF" : "#EF4444";
 
   return (
-    <motion.div
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      whileHover={{ scale: 1.05 }}
-      className={`absolute ${side === "top" ? "bottom-8" : "top-8"} left-1/2 -translate-x-1/2 w-48 cursor-pointer`}
+    <button
+      type="button"
+      aria-expanded={aberto}
+      onClick={() => definirAberto(!aberto)}
+      className={`absolute ${side === "top" ? "bottom-8" : "top-8"} left-1/2 -translate-x-1/2 w-44 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00BFFF]`}
     >
-      <div
-        className="rounded-xl p-3 text-center"
+      <span
+        className="block rounded-xl p-3 text-center"
         style={{
           background: `${color}10`,
-          border: `1px solid ${color}${hovered ? "60" : "25"}`,
-          boxShadow: hovered ? `0 0 20px ${color}20` : "none",
+          border: `1px solid ${color}${aberto ? "60" : "25"}`,
+          boxShadow: aberto ? `0 0 20px ${color}20` : "none",
         }}
       >
-        <div className="font-mono text-xs mb-1" style={{ color }}>
+        <span className="block font-mono text-xs mb-1" style={{ color }}>
           {event.year}
-        </div>
-        <p className="text-white font-semibold text-xs leading-tight mb-1">
+        </span>
+        <span className="block text-white font-semibold text-xs leading-tight mb-1">
           {event.title}
-        </p>
-        {hovered && (
-          <motion.p
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            className="text-white/50 text-xs leading-relaxed mt-2"
-          >
+        </span>
+        {aberto && (
+          <span className="text-white/80 text-xs leading-relaxed mt-2 block">
             {event.description}
-          </motion.p>
+          </span>
         )}
         {event.scientist && (
-          <div className="mt-1">
-            <span className="text-white/30 text-xs">{event.scientist}</span>
-          </div>
+          <span className="block mt-1">
+            <span className="text-white/70 text-xs">{event.scientist}</span>
+          </span>
         )}
-      </div>
+      </span>
       {/* Conector para linha */}
-      <div
+      <span
         className="absolute left-1/2 -translate-x-1/2 w-px h-8"
         style={{
           background: `linear-gradient(${side === "top" ? "to bottom" : "to top"}, ${color}60, transparent)`,
           [side === "top" ? "bottom" : "top"]: "-32px",
         }}
       />
-    </motion.div>
+    </button>
   );
 }
 
@@ -305,7 +301,7 @@ export default function Timeline() {
                   ? -220
                   : 0
               : 0),
-          0,
+          0
         );
         scrollRef.current.scrollBy({ left: distance, behavior: "smooth" });
       } catch {
@@ -318,12 +314,12 @@ export default function Timeline() {
         const requested = Number(detail.value);
         const closest = [
           ...scrollRef.current.querySelectorAll<HTMLElement>(
-            "[data-voice-year]",
+            "[data-voice-year]"
           ),
         ].sort(
           (a, b) =>
             Math.abs(Number(a.dataset.voiceYear) - requested) -
-            Math.abs(Number(b.dataset.voiceYear) - requested),
+            Math.abs(Number(b.dataset.voiceYear) - requested)
         )[0];
         if (closest)
           scrollRef.current.scrollTo({
@@ -349,8 +345,8 @@ export default function Timeline() {
     };
   }, []);
 
-  const achievements = events.filter((e) => e.type === "achievement");
-  const barriers = events.filter((e) => e.type === "barrier");
+  const achievements = events.filter(e => e.type === "achievement");
+  const barriers = events.filter(e => e.type === "barrier");
 
   useEffect(() => {
     // Animate background gradient as user scrolls
@@ -372,7 +368,7 @@ export default function Timeline() {
           backgroundImage:
             "linear-gradient(135deg, #0A0A1A 0%, #1a0a2e 50%, #0A0A1A 100%)",
           duration: 1,
-        },
+        }
       );
     }
   }, []);
@@ -389,7 +385,7 @@ export default function Timeline() {
   return (
     <div
       ref={timelineContainerRef}
-      className="min-h-screen bg-black transition-colors duration-500"
+      className="min-h-screen overflow-x-clip bg-black transition-colors duration-500"
     >
       <Navbar />
 
@@ -418,7 +414,7 @@ export default function Timeline() {
       {/* Legend */}
       <div
         data-voice-page="/linha-do-tempo"
-        className="flex justify-center gap-8 mb-8 px-4"
+        className="flex flex-wrap justify-center gap-4 mb-8 px-4"
       >
         <div className="flex items-center gap-2">
           <div
@@ -440,24 +436,29 @@ export default function Timeline() {
 
       {/* Timeline horizontal */}
       <div className="relative px-4 mb-8 bg-gradient-to-b from-black via-transparent to-black py-8">
+        <p className="text-center text-sm text-white/80 mb-4">
+          Toque em um marco ou use Tab e Enter para ver os detalhes.
+        </p>
         {/* Navigation buttons */}
         <button
+          aria-label="Marcos anteriores"
           onClick={() => scroll("left")}
           className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors"
         >
           <ArrowLeft size={16} className="text-white/60" />
         </button>
         <button
+          aria-label="Próximos marcos"
           onClick={() => scroll("right")}
           className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors"
         >
           <ArrowRight size={16} className="text-white/60" />
         </button>
 
-        <div ref={scrollRef} className="overflow-x-auto ">
+        <div ref={scrollRef} className="overflow-x-auto scroll-px-12">
           <div
             className="relative"
-            style={{ width: `${events.length * 200 + 200}px`, height: "400px" }}
+            style={{ width: `${events.length * 200 + 200}px`, height: "520px" }}
           >
             {/* Linha central com glow */}
             <div
@@ -537,12 +538,12 @@ export default function Timeline() {
               Conquistas Históricas
             </h3>
             <div className="flex flex-col gap-3">
-              {achievements.slice(0, 6).map((event, i) => (
+              {achievements.map((event, i) => (
                 <motion.div
                   key={i}
                   data-voice-year={event.year}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.05 }}
                   className="flex items-start gap-3 p-3 rounded-xl"
@@ -573,12 +574,12 @@ export default function Timeline() {
               Barreiras Enfrentadas
             </h3>
             <div className="flex flex-col gap-3">
-              {barriers.slice(0, 6).map((event, i) => (
+              {barriers.map((event, i) => (
                 <motion.div
                   key={i}
                   data-voice-year={event.year}
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.05 }}
                   className="flex items-start gap-3 p-3 rounded-xl"

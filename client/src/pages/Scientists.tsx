@@ -25,13 +25,7 @@ const fields = [
   "Astronomia",
   "Medicina",
 ];
-const centuries = [
-  "Todos",
-  "Século XIX",
-  "Século XX",
-  "Século XXI",
-  "Comunidade",
-];
+const centuries = ["Todos", "Século XIX", "Século XX", "Comunidade"];
 
 function ScientistCard({
   scientist,
@@ -83,7 +77,7 @@ function ScientistCard({
               className="w-full h-full object-cover"
               animate={{ scale: hovered ? 1.08 : 1 }}
               transition={{ duration: 0.5 }}
-              onError={(e) => {
+              onError={e => {
                 const target = e.target as HTMLImageElement;
                 target.style.display = "none";
                 const parent = target.parentElement;
@@ -222,12 +216,21 @@ export default function Scientists() {
   }, []);
 
   const filtered = useMemo(() => {
-    return scientists.filter((s) => {
-      const matchSearch =
-        !search ||
-        s.name.toLowerCase().includes(search.toLowerCase()) ||
-        s.fieldCategory.toLowerCase().includes(search.toLowerCase()) ||
-        s.nationality.toLowerCase().includes(search.toLowerCase());
+    return scientists.filter(s => {
+      const normalizar = (texto: string) =>
+        texto.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+      const termos = [
+        s.name,
+        s.field,
+        s.fieldCategory,
+        s.nationality,
+        s.mainDiscovery,
+        ...s.awards.map(premio => premio.name),
+        ...s.experiments.map(e => e.title),
+      ];
+      const matchSearch = normalizar(termos.join(" ")).includes(
+        normalizar(search.trim())
+      );
 
       const matchField =
         selectedField === "Todos" || s.fieldCategory === selectedField;
@@ -235,11 +238,9 @@ export default function Scientists() {
       const matchCentury =
         selectedCentury === "Todos" ||
         (selectedCentury === "Século XIX" &&
-          (s.birthYear ?? Infinity) < 1900) ||
+          ["ada-lovelace", "marie-curie"].includes(s.slug)) ||
         (selectedCentury === "Século XX" &&
-          (s.birthYear ?? 0) >= 1900 &&
-          (s.birthYear ?? Infinity) < 2000) ||
-        (selectedCentury === "Século XXI" && (s.birthYear ?? 0) >= 2000) ||
+          !["ada-lovelace", "helcy-galindo"].includes(s.slug)) ||
         (selectedCentury === "Comunidade" && s.slug === "helcy-galindo");
 
       return matchSearch && matchField && matchCentury;
@@ -308,7 +309,7 @@ export default function Scientists() {
                 placeholder="Buscar cientista..."
                 aria-label="Buscar cientista"
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={e => setSearch(e.target.value)}
                 className="w-full bg-white/5 border border-white/10 rounded-lg pl-9 pr-4 py-2 text-white text-sm placeholder-white/30 focus:outline-none focus:border-[#00BFFF]/50 transition-colors"
               />
             </div>
@@ -336,7 +337,7 @@ export default function Scientists() {
               className="mt-4 flex flex-wrap gap-3"
             >
               <div className="flex flex-wrap gap-2">
-                {fields.map((field) => (
+                {fields.map(field => (
                   <button
                     key={field}
                     onClick={() => setSelectedField(field)}
@@ -358,7 +359,7 @@ export default function Scientists() {
                 ))}
               </div>
               <div className="flex flex-wrap gap-2">
-                {centuries.map((century) => (
+                {centuries.map(century => (
                   <button
                     key={century}
                     onClick={() => setSelectedCentury(century)}
@@ -392,6 +393,17 @@ export default function Scientists() {
             <p className="text-white/40 font-mono">
               Nenhuma cientista encontrada
             </p>
+            <button
+              type="button"
+              className="mt-4 text-[#00BFFF] underline"
+              onClick={() => {
+                setSearch("");
+                setSelectedField("Todos");
+                setSelectedCentury("Todos");
+              }}
+            >
+              Limpar filtros
+            </button>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">

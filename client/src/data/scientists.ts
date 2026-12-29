@@ -29,8 +29,7 @@ export interface Scientist {
   starSize: number;
   secretFact: string;
   quote: string;
-  imageUrl: string;
-  localImage?: string; // ex: '/scientists/marie-curie.jpg'
+  localImage: string; // ex: '/scientists/marie-curie.jpg'
   position: { x: number; y: number; z: number };
 }
 
@@ -38,7 +37,7 @@ export interface Scientist {
  * Helper para obter a imagem da cientista, priorizando a local.
  */
 export function getScientistImage(scientist: Scientist): string {
-  return scientist.localImage || scientist.imageUrl;
+  return scientist.localImage;
 }
 
 export const scientists: Scientist[] = [
@@ -102,8 +101,6 @@ export const scientists: Scientist[] = [
     secretFact:
       "O Nobel de Física de 1903 reconheceu pesquisas sobre os fenômenos de radiação descobertos por Becquerel.",
     quote: "",
-    imageUrl:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Marie_Curie_c._1920s.jpg/440px-Marie_Curie_c._1920s.jpg",
     localImage: "/scientists/marie-curie.jpg",
     position: { x: 0, y: 0, z: 0 },
   },
@@ -149,8 +146,6 @@ export const scientists: Scientist[] = [
     secretFact:
       "A Foto 51 foi obtida em 1952, antes da publicação do modelo da dupla hélice em 1953.",
     quote: "",
-    imageUrl:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Rosalind_Franklin.jpg/440px-Rosalind_Franklin.jpg",
     localImage: "/scientists/rosalind-franklin.jpg",
     position: { x: 10, y: 5, z: -5 },
   },
@@ -211,8 +206,6 @@ export const scientists: Scientist[] = [
     secretFact:
       "As notas de Ada foram publicadas em 1843, quando a Máquina Analítica ainda era um projeto.",
     quote: "",
-    imageUrl:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Ada_Lovelace_portrait.jpg/440px-Ada_Lovelace_portrait.jpg",
     localImage: "/scientists/ada-lovelace.jpg",
     position: { x: -10, y: -5, z: 5 },
   },
@@ -272,8 +265,6 @@ export const scientists: Scientist[] = [
     secretFact:
       "Sua contribuição para a exploração espacial envolveu trabalho matemático em equipe.",
     quote: "",
-    imageUrl:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Katherine_Johnson_at_NASA%2C_in_1966.jpg/440px-Katherine_Johnson_at_NASA%2C_in_1966.jpg",
     localImage: "/scientists/katherine-johnson.jpg",
     position: { x: 5, y: 15, z: 10 },
   },
@@ -325,8 +316,6 @@ export const scientists: Scientist[] = [
     secretFact:
       "Uma simetria no tempo pode estar associada à conservação de energia, nas condições do teorema.",
     quote: "",
-    imageUrl:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Noether.jpg/440px-Noether.jpg",
     localImage: "/scientists/emmy-noether.jpg",
     position: { x: -15, y: 10, z: -10 },
   },
@@ -383,8 +372,6 @@ export const scientists: Scientist[] = [
     secretFact:
       "A descoberta da fissão reúne evidências experimentais e interpretação teórica de diferentes pesquisadores.",
     quote: "",
-    imageUrl:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Lise_Meitner_1900.jpg/440px-Lise_Meitner_1900.jpg",
     localImage: "/scientists/lise-meitner.jpg",
     position: { x: -5, y: -15, z: -15 },
   },
@@ -441,8 +428,6 @@ export const scientists: Scientist[] = [
     secretFact:
       "COBOL foi desenvolvido coletivamente; sua história não deve ser atribuída a uma única pessoa.",
     quote: "",
-    imageUrl:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Commodore_Grace_M._Hopper%2C_USN_%28covered%29.jpg/440px-Commodore_Grace_M._Hopper%2C_USN_%28covered%29.jpg",
     localImage: "/scientists/grace-hopper.jpg",
     position: { x: 15, y: -10, z: 5 },
   },
@@ -502,8 +487,6 @@ export const scientists: Scientist[] = [
     secretFact:
       "Para o sistema funcionar, transmissor e receptor precisam acompanhar a mesma sequência de frequências.",
     quote: "",
-    imageUrl:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Hedy_lamarr_p_bg_fixed.jpg/440px-Hedy_lamarr_p_bg_fixed.jpg",
     localImage: "/scientists/hedy-lamarr.jpg",
     position: { x: 20, y: 0, z: -10 },
   },
@@ -561,8 +544,6 @@ export const scientists: Scientist[] = [
     secretFact:
       "A equipe experimental incluía Wu, Ernest Ambler, Raymond Hayward, Dale Hoppes e Ralph Hudson.",
     quote: "",
-    imageUrl:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Chien-shiung_Wu_%281912-1997%29_in_1958.jpg/440px-Chien-shiung_Wu_%281912-1997%29_in_1958.jpg",
     localImage: "/scientists/chien-shiung-wu.jpg",
     position: { x: -20, y: -5, z: 10 },
   },
@@ -621,8 +602,6 @@ export const scientists: Scientist[] = [
     secretFact:
       "Uma imagem de difração é uma evidência a ser interpretada, não uma fotografia direta dos átomos.",
     quote: "",
-    imageUrl:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Dorothy_Hodgkin_1945.jpg/440px-Dorothy_Hodgkin_1945.jpg",
     localImage: "/scientists/dorothy-hodgkin.jpg",
     position: { x: 0, y: -20, z: 20 },
   },
@@ -680,8 +659,6 @@ export const scientists: Scientist[] = [
     secretFact:
       "Elementos móveis podem alterar a atividade de genes; o genoma não funciona como uma lista imutável.",
     quote: "",
-    imageUrl:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Barbara_McClintock_%281902-1992%29_at_the_Cold_Spring_Harbor_Laboratory_in_1947.jpg/440px-Barbara_McClintock_%281902-1992%29_at_the_Cold_Spring_Harbor_Laboratory_in_1947.jpg",
     localImage: "/scientists/barbara-mcclintock.jpg",
     position: { x: 10, y: -20, z: -10 },
   },
@@ -740,8 +717,6 @@ export const scientists: Scientist[] = [
     secretFact:
       "Kent Ford desenvolveu instrumentos utilizados nas medições realizadas com Rubin.",
     quote: "",
-    imageUrl:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Vera_Rubin_at_the_telescope.jpg/440px-Vera_Rubin_at_the_telescope.jpg",
     localImage: "/scientists/vera-rubin.jpg",
     position: { x: -20, y: 20, z: 0 },
   },
@@ -799,8 +774,6 @@ export const scientists: Scientist[] = [
     secretFact:
       "A atividade destaca o controle de condições experimentais, como temperatura de extração.",
     quote: "",
-    imageUrl:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Tu_Youyou_Lasker_Award_2011.jpg/440px-Tu_Youyou_Lasker_Award_2011.jpg",
     localImage: "/scientists/tu-youyou.jpg",
     position: { x: 20, y: 20, z: 20 },
   },
@@ -851,8 +824,6 @@ export const scientists: Scientist[] = [
     starSize: 4,
     secretFact: "A missão STS-47 aconteceu em setembro de 1992.",
     quote: "",
-    imageUrl:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Mae_Carol_Jemison.jpg/440px-Mae_Carol_Jemison.jpg",
     localImage: "/scientists/mae-jemison.jpg",
     position: { x: 0, y: 20, z: -20 },
   },
@@ -910,8 +881,6 @@ export const scientists: Scientist[] = [
     secretFact:
       "Interpretar um espectro exige considerar a temperatura: linha mais forte não significa, sozinha, maior abundância.",
     quote: "",
-    imageUrl:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Cecilia_Payne-Gaposchkin_%281900-1979%29.jpg/440px-Cecilia_Payne-Gaposchkin_%281900-1979%29.jpg",
     localImage: "/scientists/cecilia-payne.jpg",
     position: { x: -10, y: 0, z: -20 },
   },

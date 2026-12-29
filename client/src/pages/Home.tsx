@@ -169,7 +169,7 @@ function QuoteSection() {
 
   const words =
     "O universo foi construído por mentes que não tinham permissão de existir.".split(
-      " ",
+      " "
     );
 
   return (
@@ -287,14 +287,18 @@ function MarieCurieSection() {
               <div className="relative z-10 rounded-2xl overflow-hidden border border-[#00BFFF]/20">
                 <img
                   src={getScientistImage(scientists[0])}
-                  alt="Laboratório de Marie Curie"
+                  alt="Retrato de Marie Curie"
                   className="w-full h-80 object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
               </div>
 
+              <p className="relative z-10 text-xs text-white/70 mt-2">
+                Foto de Henri Manuel, cerca de 1920. Versão colorizada em
+                domínio público.
+              </p>
               {/* Frascos decorativos */}
-              {[0, 1, 2].map((i) => (
+              {[0, 1, 2].map(i => (
                 <motion.div
                   key={i}
                   className="absolute radioactive"
@@ -370,7 +374,7 @@ function MarieCurieSection() {
                   value: "2",
                   color: "#A855F7",
                 },
-              ].map((stat) => (
+              ].map(stat => (
                 <div key={stat.label} className="text-center">
                   <div
                     className="font-display font-bold text-2xl"
@@ -407,7 +411,7 @@ function ScientistsCarousel() {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % featured.length);
+      setActiveIndex(prev => (prev + 1) % featured.length);
     }, 3000);
     return () => clearInterval(interval);
   }, [featured.length]);
@@ -468,7 +472,7 @@ function ScientistsCarousel() {
                       src={getScientistImage(scientist)}
                       alt={scientist.name}
                       className="absolute inset-0 w-full h-full object-cover z-10"
-                      onError={(e) => {
+                      onError={e => {
                         e.currentTarget.style.display = "none"; // Se der erro, a imagem some e revela a letra
                       }}
                     />

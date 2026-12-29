@@ -39,7 +39,6 @@ export const helcy: Scientist = {
   quote: "",
   glowColor: "#84CC16",
   starSize: 5,
-  imageUrl: "/helcy/retrato.jpg",
   localImage: "/helcy/retrato.jpg",
   position: { x: 0, y: 0, z: 0 },
 };

@@ -17,6 +17,14 @@
       "destination": "/guia-apresentadores.txt"
     },
     {
+      "source": "/cientistas/:slug",
+      "destination": "/meta/cientistas/:slug.html"
+    },
+    {
+      "source": "/:page(cientistas|universo|linha-do-tempo|genero-e-ciencia|desafios|laboratorio|quiz|conteudos|comunidade|conquistas|apresentacao)",
+      "destination": "/meta/:page.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

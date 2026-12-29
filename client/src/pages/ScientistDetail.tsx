@@ -248,7 +248,7 @@ function BioSection({
                   ...(scientist.birthYear
                     ? [{ year: scientist.birthYear, event: "Nascimento" }]
                     : []),
-                  ...scientist.awards.map((a) => ({
+                  ...scientist.awards.map(a => ({
                     year: a.year,
                     event: a.name,
                   })),
@@ -628,7 +628,7 @@ function SecretSection({
                 data-voice-unlock="true"
                 role="button"
                 tabIndex={0}
-                onKeyDown={(e) => {
+                onKeyDown={e => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
                     setUnlocked(true);
@@ -918,10 +918,11 @@ export default function ScientistDetail() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {/* Show 3 other scientists */}
             {scientists
-              .filter((s) => s.slug !== scientist.slug)
+              .slice(scientists.indexOf(scientist) + 1)
+              .concat(scientists.slice(0, scientists.indexOf(scientist)))
               .slice(0, 3)
               .map((s, i) => (
-                <a key={i} href={`/cientistas/${s.slug}`}>
+                <a key={s.slug} href={`/cientistas/${s.slug}`}>
                   <div className="cosmos-card rounded-xl p-4 flex items-center gap-3 hover:border-white/20 transition-all">
                     <div
                       className="w-3 h-3 rounded-full flex-shrink-0 animate-star-pulse"
@@ -954,7 +955,7 @@ export default function ScientistDetail() {
             Fontes para continuar a pesquisa
           </h2>
           <ul className="clue-list">
-            {scientistSources[scientist.slug].map((source) => (
+            {scientistSources[scientist.slug].map(source => (
               <li key={source.url}>
                 <a
                   className="challenge-link"
