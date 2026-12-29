@@ -37,10 +37,10 @@ export default function GenderScience() {
             </a>
           </section>
           <section className="challenge-sheet">
-            <p className="challenge-eyebrow">Nobel Prize · 1901–2025</p>
-            <h2>67 mulheres</h2>
+            <p className="challenge-eyebrow">Prêmio Nobel · 1901–2026</p>
+            <h2>69 mulheres</h2>
             <p>
-              Receberam 68 premiações, incluindo o prêmio de Ciências Econômicas
+              Receberam 70 premiações, incluindo o prêmio de Ciências Econômicas
               em memória de Alfred Nobel. Marie Curie recebeu duas.
             </p>
             <p>

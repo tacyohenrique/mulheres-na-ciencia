@@ -1,3 +1,4 @@
+import { metadata } from "./data/metadata";
 import TourController from "./components/TourController";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Route, Switch, useLocation } from "wouter";
@@ -22,12 +23,28 @@ function Router() {
   const [location] = useLocation();
   const [gameEpoch, setGameEpoch] = useState(0);
   useEffect(() => {
-    const reset = () => setGameEpoch((n) => n + 1);
+    const reset = () => setGameEpoch(n => n + 1);
     window.addEventListener("ciencia-delas-new-group", reset);
     return () => window.removeEventListener("ciencia-delas-new-group", reset);
   }, []);
   useEffect(() => {
     window.scrollTo(0, 0);
+    const page = metadata(location);
+    document.title = page.title;
+    document
+      .querySelector("link[rel=canonical]")
+      ?.setAttribute("href", page.url);
+    document
+      .querySelector("meta[name=description]")
+      ?.setAttribute("content", page.description);
+    for (const [name, value] of Object.entries(page)) {
+      document
+        .querySelector(`meta[property="og:${name}"]`)
+        ?.setAttribute("content", value);
+      document
+        .querySelector(`meta[name="twitter:${name}"]`)
+        ?.setAttribute("content", value);
+    }
   }, [location]);
   return (
     <Suspense

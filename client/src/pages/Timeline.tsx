@@ -227,55 +227,51 @@ function TimelineCard({
   event: TimelineEvent;
   side: "top" | "bottom";
 }) {
-  const [hovered, setHovered] = useState(false);
+  const [aberto, definirAberto] = useState(false);
   const isAchievement = event.type === "achievement";
   const color = isAchievement ? event.color || "#00BFFF" : "#EF4444";
 
   return (
-    <motion.div
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      whileHover={{ scale: 1.05 }}
-      className={`absolute ${side === "top" ? "bottom-8" : "top-8"} left-1/2 -translate-x-1/2 w-48 cursor-pointer`}
+    <button
+      type="button"
+      aria-expanded={aberto}
+      onClick={() => definirAberto(!aberto)}
+      className={`absolute ${side === "top" ? "bottom-8" : "top-8"} left-1/2 -translate-x-1/2 w-44 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00BFFF]`}
     >
-      <div
-        className="rounded-xl p-3 text-center"
+      <span
+        className="block rounded-xl p-3 text-center"
         style={{
           background: `${color}10`,
-          border: `1px solid ${color}${hovered ? "60" : "25"}`,
-          boxShadow: hovered ? `0 0 20px ${color}20` : "none",
+          border: `1px solid ${color}${aberto ? "60" : "25"}`,
+          boxShadow: aberto ? `0 0 20px ${color}20` : "none",
         }}
       >
-        <div className="font-mono text-xs mb-1" style={{ color }}>
+        <span className="block font-mono text-xs mb-1" style={{ color }}>
           {event.year}
-        </div>
-        <p className="text-white font-semibold text-xs leading-tight mb-1">
+        </span>
+        <span className="block text-white font-semibold text-xs leading-tight mb-1">
           {event.title}
-        </p>
-        {hovered && (
-          <motion.p
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            className="text-white/50 text-xs leading-relaxed mt-2"
-          >
+        </span>
+        {aberto && (
+          <span className="text-white/80 text-xs leading-relaxed mt-2 block">
             {event.description}
-          </motion.p>
+          </span>
         )}
         {event.scientist && (
-          <div className="mt-1">
-            <span className="text-white/30 text-xs">{event.scientist}</span>
-          </div>
+          <span className="block mt-1">
+            <span className="text-white/70 text-xs">{event.scientist}</span>
+          </span>
         )}
-      </div>
+      </span>
       {/* Conector para linha */}
-      <div
+      <span
         className="absolute left-1/2 -translate-x-1/2 w-px h-8"
         style={{
           background: `linear-gradient(${side === "top" ? "to bottom" : "to top"}, ${color}60, transparent)`,
           [side === "top" ? "bottom" : "top"]: "-32px",
         }}
       />
-    </motion.div>
+    </button>
   );
 }
 
@@ -305,7 +301,7 @@ export default function Timeline() {
                   ? -220
                   : 0
               : 0),
-          0,
+          0
         );
         scrollRef.current.scrollBy({ left: distance, behavior: "smooth" });
       } catch {
@@ -318,12 +314,12 @@ export default function Timeline() {
         const requested = Number(detail.value);
         const closest = [
           ...scrollRef.current.querySelectorAll<HTMLElement>(
-            "[data-voice-year]",
+            "[data-voice-year]"
           ),
         ].sort(
           (a, b) =>
             Math.abs(Number(a.dataset.voiceYear) - requested) -
-            Math.abs(Number(b.dataset.voiceYear) - requested),
+            Math.abs(Number(b.dataset.voiceYear) - requested)
         )[0];
         if (closest)
           scrollRef.current.scrollTo({
@@ -349,8 +345,8 @@ export default function Timeline() {
     };
   }, []);
 
-  const achievements = events.filter((e) => e.type === "achievement");
-  const barriers = events.filter((e) => e.type === "barrier");
+  const achievements = events.filter(e => e.type === "achievement");
+  const barriers = events.filter(e => e.type === "barrier");
 
   useEffect(() => {
     // Animate background gradient as user scrolls
@@ -372,7 +368,7 @@ export default function Timeline() {
           backgroundImage:
             "linear-gradient(135deg, #0A0A1A 0%, #1a0a2e 50%, #0A0A1A 100%)",
           duration: 1,
-        },
+        }
       );
     }
   }, []);
@@ -389,222 +385,240 @@ export default function Timeline() {
   return (
     <div
       ref={timelineContainerRef}
-      className="min-h-screen bg-black transition-colors duration-500"
+      className="min-h-screen overflow-x-clip bg-black transition-colors duration-500"
     >
       <Navbar />
-
-      {/* Header */}
-      <div ref={headerRef} className="pt-32 pb-16 text-center px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={headerInView ? { opacity: 1, y: 0 } : {}}
-        >
-          <span className="font-mono text-[#00BFFF] text-xs tracking-widest uppercase mb-4 block">
-            200 Anos de História
-          </span>
-          <h1
-            className="font-display font-bold text-white mb-4"
-            style={{ fontSize: "clamp(2.5rem, 6vw, 5rem)" }}
+      <main>
+        {/* Header */}
+        <div ref={headerRef} className="pt-32 pb-16 text-center px-4">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={headerInView ? { opacity: 1, y: 0 } : {}}
           >
-            Linha do Tempo
-          </h1>
-          <p className="text-white/50 text-lg max-w-2xl mx-auto">
-            Conquistas douradas acima. Barreiras vermelhas abaixo. A história
-            real da ciência.
+            <span className="font-mono text-[#00BFFF] text-xs tracking-widest uppercase mb-4 block">
+              200 Anos de História
+            </span>
+            <h1
+              className="font-display font-bold text-white mb-4"
+              style={{ fontSize: "clamp(2.5rem, 6vw, 5rem)" }}
+            >
+              Linha do Tempo
+            </h1>
+            <p className="text-white/70 text-lg max-w-2xl mx-auto">
+              Conquistas douradas acima. Barreiras vermelhas abaixo. A história
+              real da ciência.
+            </p>
+          </motion.div>
+        </div>
+
+        {/* Legend */}
+        <div
+          data-voice-page="/linha-do-tempo"
+          className="flex flex-wrap justify-center gap-4 mb-8 px-4"
+        >
+          <div className="flex items-center gap-2">
+            <div
+              className="w-3 h-3 rounded-full bg-[#F59E0B]"
+              style={{ boxShadow: "0 0 8px #F59E0B" }}
+            />
+            <span className="text-white/70 text-sm">
+              Conquistas Científicas
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <div
+              className="w-3 h-3 rounded-full bg-[#EF4444]"
+              style={{ boxShadow: "0 0 8px #EF4444" }}
+            />
+            <span className="text-white/70 text-sm">
+              Discriminação e Barreiras
+            </span>
+          </div>
+        </div>
+
+        {/* Timeline horizontal */}
+        <div className="relative px-4 mb-8 bg-gradient-to-b from-black via-transparent to-black py-8">
+          <p className="text-center text-sm text-white/80 mb-4">
+            Toque em um marco ou use Tab e Enter para ver os detalhes.
           </p>
-        </motion.div>
-      </div>
-
-      {/* Legend */}
-      <div
-        data-voice-page="/linha-do-tempo"
-        className="flex justify-center gap-8 mb-8 px-4"
-      >
-        <div className="flex items-center gap-2">
-          <div
-            className="w-3 h-3 rounded-full bg-[#F59E0B]"
-            style={{ boxShadow: "0 0 8px #F59E0B" }}
-          />
-          <span className="text-white/50 text-sm">Conquistas Científicas</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <div
-            className="w-3 h-3 rounded-full bg-[#EF4444]"
-            style={{ boxShadow: "0 0 8px #EF4444" }}
-          />
-          <span className="text-white/50 text-sm">
-            Discriminação e Barreiras
-          </span>
-        </div>
-      </div>
-
-      {/* Timeline horizontal */}
-      <div className="relative px-4 mb-8 bg-gradient-to-b from-black via-transparent to-black py-8">
-        {/* Navigation buttons */}
-        <button
-          onClick={() => scroll("left")}
-          className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors"
-        >
-          <ArrowLeft size={16} className="text-white/60" />
-        </button>
-        <button
-          onClick={() => scroll("right")}
-          className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors"
-        >
-          <ArrowRight size={16} className="text-white/60" />
-        </button>
-
-        <div ref={scrollRef} className="overflow-x-auto ">
-          <div
-            className="relative"
-            style={{ width: `${events.length * 200 + 200}px`, height: "400px" }}
+          {/* Navigation buttons */}
+          <button
+            aria-label="Marcos anteriores"
+            onClick={() => scroll("left")}
+            className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors"
           >
-            {/* Linha central com glow */}
-            <div
-              className="absolute left-0 right-0 h-px"
-              style={{
-                top: "50%",
-                background:
-                  "linear-gradient(90deg, transparent, rgba(0,191,255,0.6) 10%, rgba(0,191,255,0.6) 90%, transparent)",
-                boxShadow: "0 0 20px rgba(0,191,255,0.3)",
-              }}
-            />
-            {/* Linha de sombra */}
-            <div
-              className="absolute left-0 right-0 h-1"
-              style={{
-                top: "50%",
-                background:
-                  "linear-gradient(90deg, transparent, rgba(0,191,255,0.1) 10%, rgba(0,191,255,0.1) 90%, transparent)",
-                transform: "translateY(2px)",
-                filter: "blur(4px)",
-              }}
-            />
+            <ArrowLeft size={16} className="text-white/60" />
+          </button>
+          <button
+            aria-label="Próximos marcos"
+            onClick={() => scroll("right")}
+            className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors"
+          >
+            <ArrowRight size={16} className="text-white/60" />
+          </button>
 
-            {/* Pontos dos anos */}
-            {events.map((event, i) => {
-              const isAchievement = event.type === "achievement";
-              const color = isAchievement
-                ? event.color || "#00BFFF"
-                : "#EF4444";
-              const x = (i / (events.length - 1)) * (events.length * 200) + 100;
+          <div
+            ref={scrollRef}
+            role="region"
+            aria-label="Eventos em ordem de ano"
+            className="overflow-x-auto scroll-px-12"
+          >
+            <div
+              className="relative"
+              style={{
+                width: `${events.length * 200 + 200}px`,
+                height: "520px",
+              }}
+            >
+              {/* Linha central com glow */}
+              <div
+                className="absolute left-0 right-0 h-px"
+                style={{
+                  top: "50%",
+                  background:
+                    "linear-gradient(90deg, transparent, rgba(0,191,255,0.6) 10%, rgba(0,191,255,0.6) 90%, transparent)",
+                  boxShadow: "0 0 20px rgba(0,191,255,0.3)",
+                }}
+              />
+              {/* Linha de sombra */}
+              <div
+                className="absolute left-0 right-0 h-1"
+                style={{
+                  top: "50%",
+                  background:
+                    "linear-gradient(90deg, transparent, rgba(0,191,255,0.1) 10%, rgba(0,191,255,0.1) 90%, transparent)",
+                  transform: "translateY(2px)",
+                  filter: "blur(4px)",
+                }}
+              />
 
-              return (
-                <div
-                  key={i}
-                  data-voice-year={event.year}
-                  id={
-                    i === events.length - 1 ? "timeline-last-event" : undefined
-                  }
-                  className="absolute"
-                  style={{
-                    left: x + "px",
-                    top: "50%",
-                    transform: "translate(-50%, -50%)",
-                  }}
-                >
-                  {/* Ponto na linha */}
-                  <motion.div
-                    initial={{ scale: 0, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    whileHover={{ scale: 1.5 }}
-                    transition={{ delay: i * 0.05, type: "spring" }}
-                    className="w-3 h-3 rounded-full"
+              {/* Pontos dos anos */}
+              {events.map((event, i) => {
+                const isAchievement = event.type === "achievement";
+                const color = isAchievement
+                  ? event.color || "#00BFFF"
+                  : "#EF4444";
+                const x =
+                  (i / (events.length - 1)) * (events.length * 200) + 100;
+
+                return (
+                  <div
+                    key={i}
+                    data-voice-year={event.year}
+                    id={
+                      i === events.length - 1
+                        ? "timeline-last-event"
+                        : undefined
+                    }
+                    className="absolute"
                     style={{
-                      backgroundColor: color,
-                      boxShadow: `0 0 20px ${color}, 0 0 40px ${color}40`,
+                      left: x + "px",
+                      top: "50%",
+                      transform: "translate(-50%, -50%)",
                     }}
-                  />
+                  >
+                    {/* Ponto na linha */}
+                    <motion.div
+                      initial={{ scale: 0, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      whileHover={{ scale: 1.5 }}
+                      transition={{ delay: i * 0.05, type: "spring" }}
+                      className="w-3 h-3 rounded-full"
+                      style={{
+                        backgroundColor: color,
+                        boxShadow: `0 0 20px ${color}, 0 0 40px ${color}40`,
+                      }}
+                    />
 
-                  {/* Card acima (conquistas) ou abaixo (barreiras) */}
-                  <TimelineCard
-                    event={event}
-                    side={isAchievement ? "top" : "bottom"}
-                  />
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
-      {/* Summary cards */}
-      <div className="max-w-6xl mx-auto px-4 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* Conquistas */}
-          <div>
-            <h3 className="font-display font-bold text-[#F59E0B] text-xl mb-6">
-              Conquistas Históricas
-            </h3>
-            <div className="flex flex-col gap-3">
-              {achievements.slice(0, 6).map((event, i) => (
-                <motion.div
-                  key={i}
-                  data-voice-year={event.year}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.05 }}
-                  className="flex items-start gap-3 p-3 rounded-xl"
-                  style={{
-                    background: "rgba(245,158,11,0.05)",
-                    border: "1px solid rgba(245,158,11,0.15)",
-                  }}
-                >
-                  <span className="font-mono text-[#F59E0B] text-xs flex-shrink-0 mt-0.5">
-                    {event.year}
-                  </span>
-                  <div>
-                    <p className="text-white font-semibold text-sm">
-                      {event.title}
-                    </p>
-                    <p className="text-white/50 text-xs mt-0.5">
-                      {event.scientist}
-                    </p>
+                    {/* Card acima (conquistas) ou abaixo (barreiras) */}
+                    <TimelineCard
+                      event={event}
+                      side={isAchievement ? "top" : "bottom"}
+                    />
                   </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-
-          {/* Barreiras */}
-          <div>
-            <h3 className="font-display font-bold text-[#EF4444] text-xl mb-6">
-              Barreiras Enfrentadas
-            </h3>
-            <div className="flex flex-col gap-3">
-              {barriers.slice(0, 6).map((event, i) => (
-                <motion.div
-                  key={i}
-                  data-voice-year={event.year}
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.05 }}
-                  className="flex items-start gap-3 p-3 rounded-xl"
-                  style={{
-                    background: "rgba(239,68,68,0.05)",
-                    border: "1px solid rgba(239,68,68,0.15)",
-                  }}
-                >
-                  <span className="font-mono text-[#EF4444] text-xs flex-shrink-0 mt-0.5">
-                    {event.year}
-                  </span>
-                  <div>
-                    <p className="text-white font-semibold text-sm">
-                      {event.title}
-                    </p>
-                    <p className="text-white/50 text-xs mt-0.5">
-                      {event.scientist}
-                    </p>
-                  </div>
-                </motion.div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>
-      </div>
 
+        {/* Summary cards */}
+        <div className="max-w-6xl mx-auto px-4 py-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {/* Conquistas */}
+            <div>
+              <h3 className="font-display font-bold text-[#F59E0B] text-xl mb-6">
+                Conquistas Históricas
+              </h3>
+              <div className="flex flex-col gap-3">
+                {achievements.map((event, i) => (
+                  <motion.div
+                    key={i}
+                    data-voice-year={event.year}
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.05 }}
+                    className="flex items-start gap-3 p-3 rounded-xl"
+                    style={{
+                      background: "rgba(245,158,11,0.05)",
+                      border: "1px solid rgba(245,158,11,0.15)",
+                    }}
+                  >
+                    <span className="font-mono text-[#F59E0B] text-xs flex-shrink-0 mt-0.5">
+                      {event.year}
+                    </span>
+                    <div>
+                      <p className="text-white font-semibold text-sm">
+                        {event.title}
+                      </p>
+                      <p className="text-white/70 text-xs mt-0.5">
+                        {event.scientist}
+                      </p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            {/* Barreiras */}
+            <div>
+              <h3 className="font-display font-bold text-[#EF4444] text-xl mb-6">
+                Barreiras Enfrentadas
+              </h3>
+              <div className="flex flex-col gap-3">
+                {barriers.map((event, i) => (
+                  <motion.div
+                    key={i}
+                    data-voice-year={event.year}
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.05 }}
+                    className="flex items-start gap-3 p-3 rounded-xl"
+                    style={{
+                      background: "rgba(239,68,68,0.05)",
+                      border: "1px solid rgba(239,68,68,0.15)",
+                    }}
+                  >
+                    <span className="font-mono text-[#EF4444] text-xs flex-shrink-0 mt-0.5">
+                      {event.year}
+                    </span>
+                    <div>
+                      <p className="text-white font-semibold text-sm">
+                        {event.title}
+                      </p>
+                      <p className="text-white/70 text-xs mt-0.5">
+                        {event.scientist}
+                      </p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
       <Footer />
     </div>
   );

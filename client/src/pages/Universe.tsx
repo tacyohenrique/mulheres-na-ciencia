@@ -55,7 +55,7 @@ export default function Universe() {
       scientist: (typeof scientists)[0],
       x: number,
       y: number,
-      pointer: string,
+      pointer: string
     ) => {
       savePresentation("presentation-selected", scientist.slug);
       if (
@@ -66,7 +66,7 @@ export default function Universe() {
       } else {
         selectedSlugRef.current = scientist.slug;
         const mesh = starsRef.current.find(
-          (m) => m.userData.scientist.slug === scientist.slug,
+          m => m.userData.scientist.slug === scientist.slug
         );
         if (mesh) {
           const { x, y, z } = mesh.position;
@@ -76,7 +76,7 @@ export default function Universe() {
         setHoveredStar({ scientist, screenX: x, screenY: y, pinned: true });
       }
     },
-    [navigate],
+    [navigate]
   );
 
   useEffect(() => {
@@ -90,7 +90,7 @@ export default function Universe() {
       60,
       mount.clientWidth / mount.clientHeight,
       0.1,
-      2000,
+      2000
     );
     camera.position.z = 80;
     cameraRef.current = camera;
@@ -118,7 +118,7 @@ export default function Universe() {
     }
     bgStarsGeo.setAttribute(
       "position",
-      new THREE.BufferAttribute(bgPositions, 3),
+      new THREE.BufferAttribute(bgPositions, 3)
     );
     const bgStarsMat = new THREE.PointsMaterial({
       color: 0xffffff,
@@ -132,7 +132,7 @@ export default function Universe() {
     const starMeshes: THREE.Mesh[] = [];
     const constellation = new THREE.Group();
     scene.add(constellation);
-    const universeScientists = scientists.filter((s) => s.slug !== helcy.slug);
+    const universeScientists = scientists.filter(s => s.slug !== helcy.slug);
 
     // Distribuir estrelas em esfera
     const positions3D = universeScientists.map((scientist, i) => {
@@ -207,7 +207,7 @@ export default function Universe() {
       const rect = mount.getBoundingClientRect();
       mouse.set(
         ((x - rect.left) / rect.width) * 2 - 1,
-        -((y - rect.top) / rect.height) * 2 + 1,
+        -((y - rect.top) / rect.height) * 2 + 1
       );
       raycaster.setFromCamera(mouse, camera);
       return raycaster.intersectObjects(starMeshes)[0]?.object as
@@ -240,7 +240,7 @@ export default function Universe() {
           const next = distance();
           camera.position.z = Math.max(
             20,
-            Math.min(150, camera.position.z - (next - pinchDistance) * 0.1),
+            Math.min(150, camera.position.z - (next - pinchDistance) * 0.1)
           );
           pinchDistance = next;
         } else if (!hadMultiplePointers) {
@@ -270,7 +270,7 @@ export default function Universe() {
               screenX: e.clientX,
               screenY: e.clientY,
             }
-          : null,
+          : null
       );
     };
     const onPointerUp = (e: PointerEvent) => {
@@ -291,7 +291,7 @@ export default function Universe() {
           mesh.userData.scientist,
           e.clientX,
           e.clientY,
-          e.pointerType,
+          e.pointerType
         );
       else clearPreview();
     };
@@ -305,7 +305,7 @@ export default function Universe() {
       e.preventDefault();
       camera.position.z = Math.max(
         20,
-        Math.min(150, camera.position.z + e.deltaY * 0.05),
+        Math.min(150, camera.position.z + e.deltaY * 0.05)
       );
     };
     const onKey = (e: KeyboardEvent) => {
@@ -363,7 +363,7 @@ export default function Universe() {
       mount.removeEventListener("wheel", handleWheel);
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("resize", handleResize);
-      scene.traverse((object) => {
+      scene.traverse(object => {
         if (
           object instanceof THREE.Mesh ||
           object instanceof THREE.Points ||
@@ -373,7 +373,7 @@ export default function Universe() {
           const materials = Array.isArray(object.material)
             ? object.material
             : [object.material];
-          materials.forEach((material) => material.dispose());
+          materials.forEach(material => material.dispose());
         }
       });
       renderer.dispose();
@@ -386,11 +386,11 @@ export default function Universe() {
   useEffect(() => {
     const preview = () => {
       const slug = readPresentation("presentation-selected");
-      const scientist = scientists.find((s) => s.slug === slug);
+      const scientist = scientists.find(s => s.slug === slug);
       if (scientist) {
         selectedSlugRef.current = scientist.slug;
         const mesh = starsRef.current.find(
-          (m) => m.userData.scientist.slug === scientist.slug,
+          m => m.userData.scientist.slug === scientist.slug
         );
         if (mesh) {
           const { x, y, z } = mesh.position;
@@ -422,15 +422,15 @@ export default function Universe() {
             30,
             Math.min(
               150,
-              cameraRef.current.position.z + (c.value === "zoom-in" ? -15 : 15),
-            ),
+              cameraRef.current.position.z + (c.value === "zoom-in" ? -15 : 15)
+            )
           );
         if (c.value === "reset") {
           rotation.x = 0;
           rotation.y = 0;
           if (cameraRef.current) cameraRef.current.position.z = 80;
         }
-        if (c.value === "legend") setShowLegend((v) => !v);
+        if (c.value === "legend") setShowLegend(v => !v);
       }
       if (c.action === "scientist") {
         savePresentation("presentation-selected", c.value!);
@@ -443,7 +443,7 @@ export default function Universe() {
   }, []);
 
   return (
-    <div
+    <main
       data-voice-page="/universo"
       className="relative w-full h-screen bg-black overflow-hidden font-display"
     >
@@ -457,10 +457,10 @@ export default function Universe() {
         className="helcy-star-link"
         aria-label="Explorar a esfera central"
         aria-expanded={hoveredStar?.scientist.slug === helcy.slug}
-        onPointerDown={(e) => {
+        onPointerDown={e => {
           centralPointerRef.current = e.pointerType;
         }}
-        onMouseEnter={(e) => {
+        onMouseEnter={e => {
           if (!selectedSlugRef.current)
             setHoveredStar({
               scientist: helcy,
@@ -479,12 +479,12 @@ export default function Universe() {
             pinned: true,
           })
         }
-        onClick={(e) =>
+        onClick={e =>
           activateStar(
             helcy,
             window.innerWidth / 2,
             window.innerHeight / 2,
-            e.detail === 0 ? "keyboard" : centralPointerRef.current,
+            e.detail === 0 ? "keyboard" : centralPointerRef.current
           )
         }
       />
@@ -570,7 +570,7 @@ export default function Universe() {
               ))}
             </div>
             <div className="mt-6 pt-4 border-t border-white/5">
-              <p className="text-white/40 text-[10px] leading-relaxed">
+              <p className="text-white/60 text-[10px] leading-relaxed">
                 Cores e tamanhos ajudam a distinguir as esferas neste mapa. Não
                 representam uma medida científica de importância.
               </p>
@@ -594,7 +594,7 @@ export default function Universe() {
                 ? 16
                 : Math.max(
                     16,
-                    Math.min(hoveredStar.screenX + 20, window.innerWidth - 336),
+                    Math.min(hoveredStar.screenX + 20, window.innerWidth - 336)
                   ),
               right: hoveredStar.pinned ? 16 : undefined,
               bottom: hoveredStar.pinned ? 140 : undefined,
@@ -602,10 +602,7 @@ export default function Universe() {
                 ? undefined
                 : Math.max(
                     16,
-                    Math.min(
-                      hoveredStar.screenY - 60,
-                      window.innerHeight - 300,
-                    ),
+                    Math.min(hoveredStar.screenY - 60, window.innerHeight - 300)
                   ),
               maxWidth: 320,
               margin: hoveredStar.pinned ? "0 auto" : undefined,
@@ -652,7 +649,7 @@ export default function Universe() {
               </div>
 
               <div className="mt-3 flex items-center justify-between">
-                <span className="text-white/30 text-[9px] uppercase tracking-tighter">
+                <span className="text-white/60 text-[9px] uppercase tracking-tighter">
                   {hoveredStar.pinned
                     ? "Toque novamente na esfera para abrir"
                     : "Clique na esfera para explorar"}
@@ -678,23 +675,23 @@ export default function Universe() {
       {/* Instructions Overlay */}
       <div className="universe-instructions absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-8 px-8 py-3 bg-black/40 backdrop-blur-md border border-white/5 rounded-full pointer-events-none">
         <div className="flex items-center gap-2">
-          <div className="w-5 h-5 rounded border border-white/20 flex items-center justify-center text-[10px] text-white/40 font-mono">
+          <div className="w-5 h-5 rounded border border-white/20 flex items-center justify-center text-[10px] text-white/60 font-mono">
             L
           </div>
-          <span className="text-[10px] text-white/40 uppercase tracking-widest">
+          <span className="text-[10px] text-white/60 uppercase tracking-widest">
             Arraste para girar
           </span>
         </div>
         <div className="w-px h-3 bg-white/10" />
         <div className="flex items-center gap-2">
-          <div className="w-5 h-5 rounded border border-white/20 flex items-center justify-center text-[10px] text-white/40 font-mono">
+          <div className="w-5 h-5 rounded border border-white/20 flex items-center justify-center text-[10px] text-white/60 font-mono">
             W
           </div>
-          <span className="text-[10px] text-white/40 uppercase tracking-widest">
+          <span className="text-[10px] text-white/60 uppercase tracking-widest">
             Zoom: roda do mouse ou pinça
           </span>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
